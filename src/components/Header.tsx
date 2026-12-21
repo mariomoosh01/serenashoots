@@ -46,7 +46,7 @@ export default function Header() {
   const closeMenu = () => setMenuOpen(false)
 
   return (
-    <header ref={headerRef} className={cx(styles.header, scrolled && styles.scrolled)}>
+    <header ref={headerRef} className={cx(styles.header, scrolled && styles.scrolled, menuOpen && styles.menuOpen)}>
       <div className={styles.topbar} ref={topbarRef}>
         <div className={styles.topbarInner}>
           <span className={styles.topbarLabel}>{t('header.followAlong')}</span>

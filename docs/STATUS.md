@@ -24,7 +24,6 @@ The site was rebuilt in React from a static HTML prototype of three pages (`inde
 ## Needs a decision or input from the owner
 
 - **Spanish copy is a draft.** It was written during the build and has not been reviewed by a native speaker or by Serena. Her bio, services and journal excerpt are in her voice, so she should approve them.
-- **Hero role separator.** The prototype's CSS reads `content:" \\2022 "`, which a browser shows as the literal text `\2022` between the roles. The port shows a bullet (•) instead. Confirm which is intended.
 - **Logo.** `public/logo.svg` is a placeholder. Add the real badge to `public/`, then update `LOGO_SRC` in `src/data/site.ts` and the favicon link in `index.html`.
 - **Photos.** Every photo is a placeholder (`PhotoSlot`).
 - **Colour palette.** The prototype had a floating picker for previewing options; it was not ported and its widget styles were dropped. The colour variants remain in `tokens.css`. Once one is chosen, make it the `:root` default and delete the variants.
@@ -35,14 +34,20 @@ The site was rebuilt in React from a static HTML prototype of three pages (`inde
 - **Copyright year** is computed from the current date; the prototype hard-codes 2026.
 - **Meta description** in `index.html` was written during the build and is English only.
 
+## Approved departures from the original
+
+Visual bugs in the prototype that the owner approved fixing. Each is marked with a `Fix:` comment in the CSS.
+
+- **Breadcrumb:** the current page name was dark text on the dark banner; it is now cream like the banner heading.
+- **Mobile menu sub-links:** the Shooting sub-links were cream on the light menu; they now use the same colours as the other menu links.
+- **Logo over the mobile menu:** the large logo covered the first menu item; it now shrinks to its small size while the menu is open.
+- **"Read" label on phones:** the label stretched across the row, so its red underline did too; it is now as wide as the word.
+- **Hero role separator:** the prototype's CSS (`content:" \\2022 "`) would show the literal text `\2022`; the port shows a bullet with a space on each side.
+
 ## Known issues inherited from the prototype
 
 Kept as they are, per the "match the original exactly" rule:
 
-- The last breadcrumb item on sub pages (the current page name) is dark text on the dark banner and is close to invisible in the light scheme.
-- In the mobile menu, the Shooting sub-links are light text on the light background and cannot be read.
-- On narrow screens the large logo overlaps the first item of the open mobile menu.
-- Dark scheme: headings, the active nav link, stat figures and outlined buttons use `--slate-deep`, which the dark scheme sets to a near-black, so they almost disappear against the dark background.
-- On phones, the "Read" label under each portfolio article stretches to full width, so its red underline spans the row.
-- The hero's "Hero photo goes here" label sits behind the heading text.
+- **Dark scheme (decision pending: fix or remove).** Headings, the active nav link, stat figures and outlined buttons use `--slate-deep`, which the dark scheme sets to a near-black, so they almost disappear against the dark background.
+- The hero's "Hero photo goes here" label sits behind the heading text. It goes away when the real photo is added.
 - Unused styles from the prototype (`.tile*`, `.pubs*`, `.brand-name`) were not carried over.
