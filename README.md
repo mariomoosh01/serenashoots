@@ -1,107 +1,97 @@
 # Serena Shoots
 
-Portfolio site for Serena Juchnowski, outdoor writer, competitive shooter, and photographer.
+The website of Serena Juchnowski: outdoor writer, competitive shooter, and photographer.
 
-This repo is a React rebuild of a static HTML prototype (three pages sharing one stylesheet). The foundation is in place; most page sections still need to be ported. See [Migration status](#migration-status).
+It presents her competition record, published work, photography, journal, and services, with dedicated pages for each shooting discipline.
 
-## Stack
+## Tech stack
 
-- [React 19](https://react.dev) with TypeScript
-- [Vite](https://vite.dev) for dev server and build
+- [React 19](https://react.dev) and TypeScript
+- [Vite](https://vite.dev) for development and builds
 - [React Router](https://reactrouter.com) for client-side routing
+- [Vitest](https://vitest.dev) and [React Testing Library](https://testing-library.com/react) for tests
 - [oxlint](https://oxc.rs/docs/guide/usage/linter) for linting
-- Plain CSS: one global stylesheet with CSS custom properties, no CSS framework
+- [Netlify](https://www.netlify.com) for hosting
+- Plain CSS with custom properties for theming, including a dark colour scheme
 
 ## Getting started
 
-Requires Node 20.19+ (Node 22 recommended).
+### Prerequisites
+
+- Node.js 20.19 or later (22 recommended)
+- npm
+
+### Installation
 
 ```bash
+git clone https://github.com/mariomoosh01/serenashoots.git
+cd serenashoots
 npm install
+```
+
+### Development
+
+```bash
 npm run dev
 ```
 
-The dev server prints a local URL, normally http://localhost:5173.
+The dev server starts with hot reload and prints its local URL, normally http://localhost:5173.
 
-| Command | What it does |
+## Scripts
+
+| Command | Description |
 | --- | --- |
-| `npm run dev` | Start the dev server with hot reload |
-| `npm run build` | Type-check, then build to `dist/` |
-| `npm run preview` | Serve the built `dist/` locally |
-| `npm run lint` | Run oxlint |
+| `npm run dev` | Start the development server |
+| `npm run build` | Type-check and build for production into `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | Lint the codebase (warnings fail) |
+| `npm run typecheck` | Type-check without building |
+| `npm test` | Run the test suite once |
+| `npm run test:watch` | Run tests in watch mode |
+| `npm run check` | Lint, test and build; the same checks the deploy runs |
 
 ## Project structure
 
 ```
-index.html              HTML shell: title, meta description, Google Fonts
-public/
-  logo.svg              Placeholder logo (see Assets)
+index.html              HTML shell: metadata and fonts
+netlify.toml            Netlify build, redirects and security headers
+public/                 Static files served from the site root
 src/
-  main.tsx              Entry point: router + global stylesheet
-  App.tsx               Route table
-  components/
-    Layout.tsx          Header + routed page + footer
-    Header.tsx          Top social bar, overlapping logo, nav, mobile menu
-    Footer.tsx          Footer, also the #contact target on every page
-    ScrollManager.tsx   Scroll to #hash targets / top on route change
-    PageHero.tsx        Dark banner with breadcrumbs for sub pages
-    PhotoSlot.tsx       Striped placeholder where a photo will go
-    PortingNotice.tsx   Temporary list of sections not ported yet
-  data/
-    site.ts             Routes, nav, social links, footer links, logo path
-  pages/
-    Home.tsx            /
-    Shooting.tsx        /shooting
-    HighPower.tsx       /shooting/high-power
-    NotFound.tsx        any other path
-  styles/
-    site.css            Global stylesheet, ported from the prototype
+  main.tsx              Application entry point
+  App.tsx               Route definitions
+  components/           Shared UI: layout, header, footer, page banner
+  data/site.ts          Routes, navigation, social and footer links
+  pages/                One component per route
+  styles/site.css       Global stylesheet and design tokens
+  test/setup.ts         Test environment setup
+docs/                   Project notes for contributors
 ```
 
 ## Routes
 
-| Route | Page | Prototype file |
-| --- | --- | --- |
-| `/` | Home | `index.html` |
-| `/shooting` | Shooting | `shooting.html` |
-| `/shooting/high-power` | High Power | `high-power.html` |
+| Path | Page |
+| --- | --- |
+| `/` | Home |
+| `/shooting` | Shooting overview |
+| `/shooting/high-power` | High Power |
 
-Sections on the home page are reached with hashes, for example `/#about` and `/#work`. The footer has `id="contact"` on every page.
+Home page sections are addressable by hash, for example `/#about`, `/#work`, and `/#journal`.
 
-## Migration status
+## Design
 
-Done:
+Colours are defined once as CSS custom properties in `src/styles/site.css` and used throughout. Typography is Barlow Condensed for headings and labels and Inter for body text, both loaded from Google Fonts.
 
-- Vite + React + TypeScript + React Router setup
-- Global stylesheet, ported with the original class names
-- Shared layout: header (sticky, logo that shrinks on scroll, Shooting dropdown, mobile menu) and footer
-- Home hero, and the page banner on Shooting and High Power
+## Deployment
 
-Still to port (each page lists these on screen until they are done):
+The site is hosted on Netlify and configured in [`netlify.toml`](netlify.toml):
 
-- **Home:** credentials strip, social feed, about, services, published portfolio, photography showcase, journal, Shooting Insider, follow strip, newsletter signup
-- **Shooting:** highlights, disciplines grid
-- **High Power:** stat row, story section, photo grid
+- **Build:** `npm run check`, so a lint, test or type error blocks the deploy. Output is published from `dist/`.
+- **Routing:** unknown paths are rewritten to `index.html` so client-side routes work on reload and deep links.
+- **Security headers:** a strict Content-Security-Policy, plus `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` and HSTS.
+- **Caching:** fingerprinted files under `/assets` are cached long-term.
 
-When a page is complete, remove its `PortingNotice`. When all are complete, delete `PortingNotice.tsx`.
+To deploy, connect the repository to a Netlify site; no build settings need to be entered in the Netlify UI. The Content-Security-Policy is an allowlist, so any new external origin (fonts, images, embeds, APIs) must be added to it.
 
-## Assets
+## Contributing
 
-`public/logo.svg` is a **placeholder**. The real badge logo is a PNG embedded in the prototype and could not be exported automatically. To use it, add the file to `public/` (for example `public/logo.png`) and update `LOGO_SRC` in `src/data/site.ts` and the favicon link in `index.html`.
-
-All photos in the prototype are placeholders too (`PhotoSlot`).
-
-## Open decisions
-
-- **Colour palette.** The prototype has a floating background-colour picker for previewing options, marked "remove once a palette is chosen". The picker was not ported. The colour variants are still in `site.css` (`html:root[data-bg="..."]` and `[data-palette="..."]`); the default is cream with navy and red. Once a palette is chosen, make it the `:root` default and delete the variants and the `.pal` rules.
-- **Hosting.** Not chosen yet. The app uses `BrowserRouter`, so the host must serve `index.html` for unknown paths (Netlify, Vercel and Cloudflare Pages can; GitHub Pages needs a workaround or `HashRouter`).
-- **Top-bar social icons.** In the prototype all four link to `#`. They still do.
-- **Newsletter form and social feed.** Both are static mock-ups in the prototype with nothing behind them.
-
-## Known issues carried over from the prototype
-
-These exist in the original CSS and were kept so the port stays faithful. They should be fixed as part of the port.
-
-- The last breadcrumb item on sub pages (the current page name) is dark text on the dark banner and is close to invisible.
-- In the mobile menu, the Shooting sub-links are light text on the light background and cannot be read.
-- On narrow screens the large logo overlaps the first item of the open mobile menu.
+Work on a branch and open a pull request against `main`. Before opening one, make sure `npm run check` passes. Current status and open items are tracked in [`docs/STATUS.md`](docs/STATUS.md).

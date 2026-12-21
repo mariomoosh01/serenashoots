@@ -1,72 +1,65 @@
 # CLAUDE.md
 
-Guidance for Claude when working in this repository.
+Setup, scripts and project structure are in @README.md. Unfinished work, open decisions and known bugs are in `docs/STATUS.md`; read it before starting and update it in the same change.
 
-## What this is
+## Workflow
 
-Portfolio site for Serena Juchnowski (outdoor writer, competitive shooter, photographer), brand name "Serena Shoots". It is being ported from a static HTML prototype (`index.html`, `shooting.html`, `high-power.html`, one shared `site.css`) into a React single-page app. The prototype is not in this repo; the person you are working with can share it.
+- Always work on a branch and open a pull request. Never push to `main`. (`gh pr create` fails in cloud sessions; use `gh api repos/mariomoosh01/serenashoots/pulls`.)
+- A change is done when `npm run check` passes (lint, tests, type-check, build) and the affected pages have been looked at in a browser at desktop width and about 390px.
+- **Ask before** changing any site text, and before changing colours or fonts.
 
-`README.md` has the migration status, open decisions, and known issues. Read it before starting a porting task and update it when the status changes.
+## Design
 
-## Commands
+- Match the original design exactly. Do not improve or "fix" how anything looks, including visual bugs in the original: record them in `docs/STATUS.md` and report them instead.
+- Site copy is Serena's own. Do not reword it or invent text or images for placeholders.
 
-```bash
-npm install        # first time
-npm run dev        # dev server with hot reload
-npm run build      # tsc -b, then vite build to dist/
-npm run lint       # oxlint
-npm run preview    # serve dist/
-```
+## Components
 
-There is no test suite yet. Before calling a change done, run `npm run build` and `npm run lint` (both must be clean) and look at the affected pages in a browser at desktop width and at about 390px wide.
+- Keep components small and pure. No side effects, `new Date()` or `Math.random()` in a render body.
+- Favour composition (`children`, component props) over passing props down through layers.
+- Extract reusable logic into custom hooks (`useSomething`).
+- One component per file. As the app grows, organise by feature (`src/features/<name>/` holding its components, hooks, styles and tests) rather than by file type.
+- Routes and shared links live in `src/data/site.ts`; never hard-code a path or social URL. Internal navigation uses `<Link>`, including hash links. `ScrollManager` owns scrolling.
+- Section `id`s are link targets for the nav and footer. Do not rename them.
 
-## Stack
+## Types and linting
 
-React 19, TypeScript (strict, `verbatimModuleSyntax`, `erasableSyntaxOnly`), Vite, React Router (`BrowserRouter`, declarative `<Routes>`), oxlint. Plain global CSS. No CSS framework, no state library, no data fetching.
+- TypeScript is strict. No `any`, no `@ts-ignore` or `@ts-expect-error`, no non-null `!` beyond the root mount.
+- Do not disable a lint rule to get a change through. Lint warnings fail the build.
+- Use `import type` for types. No enums or constructor parameter properties (`erasableSyntaxOnly`).
 
-## Layout of the code
+## State and data
 
-- `src/main.tsx`: entry; mounts the router and imports `styles/site.css`.
-- `src/App.tsx`: the route table. Every route renders inside `components/Layout.tsx`.
-- `src/components/`: shared pieces (`Header`, `Footer`, `Layout`, `ScrollManager`, `PageHero`, `PhotoSlot`, `PortingNotice`).
-- `src/pages/`: one file per route.
-- `src/data/site.ts`: routes, nav, social links, footer links, logo path, contact email.
-- `src/styles/site.css`: the single global stylesheet.
-- `public/`: static files served from `/`.
+- Keep state in the component that needs it. Lift it only to the closest common parent when siblings must share it.
+- Derive values during render. Do not mirror props or state into another `useState` kept in step with `useEffect`.
+- Use a lazy initialiser for expensive initial state: `useState(() => parse())`.
+- The site has no server data today. If it gains any, use TanStack Query rather than `useEffect` fetch chains, keep global UI state separate (Context or Zustand), and fetch independent data in parallel or at route level so there are no request waterfalls.
 
-## Conventions
+## Performance
 
-- **Routes and shared links come from `src/data/site.ts`** (`ROUTES`, `SOCIAL`, and so on). Do not hard-code them in components.
-- **Internal links use `<Link>`** from `react-router-dom`. Home-page sections are `/#about`, `/#work`, `/#journal`, `/#subscribe`, `/#photography`; the footer is `#contact` on every page. `ScrollManager` handles the scrolling. External links and `mailto:` use `<a>`.
-- **Keep the prototype's CSS class names** and its markup structure when porting, so `site.css` keeps applying unchanged. Put new styles in `site.css` under a section comment. Do not add CSS modules, Tailwind, or styled-components unless asked.
-- **Colours come from the CSS custom properties** on `:root` (`--canvas`, `--panel`, `--ink`, `--slate`, `--slate-deep`, `--moss`, `--tan`, `--hairline`). Do not introduce new hex values for things those cover. There is a dark scheme via `prefers-color-scheme` and `data-theme`.
-- **Fonts:** Barlow Condensed for display text and labels, Inter for body. Loaded from Google Fonts in `index.html`.
-- **Repeated content goes in typed arrays** and is rendered with `.map()` (work list, journal entries, services, stats), kept in the page file unless more than one page needs it.
-- **Photos are placeholders.** Use `<PhotoSlot>`; its size comes from the grid class around it.
-- Components are function components with a default export, one per file, with a `Props` type above them. Use `import type` for type-only imports.
-- Components must stay pure during render (oxlint enforces this): no `new Date()` or `Math.random()` in the render body.
+- Lazy-load heavy secondary routes, modals and charts with `React.lazy` and `<Suspense>`.
+- Virtualise lists of hundreds of rows (TanStack Virtual).
+- No blanket `useMemo` or `useCallback`. The React Compiler is not enabled here, so profile first and memoise only a measured bottleneck.
 
-## Porting a section from the prototype
+## Reliability and testing
 
-1. Copy the section's markup into the page component and convert it to JSX (`class` to `className`, self-close void tags, inline `style` strings to objects, `stroke-width` to `strokeWidth`).
-2. Replace HTML entities with real characters. In string props use escapes, for example `'\u2011'` for the non-breaking hyphen used in "200‑Yard".
-3. Change `href="index.html#x"` and `href="shooting.html"` style links to `<Link>` with the routes above.
-4. Keep section `id`s exactly as they are; nav and footer links depend on them.
-5. Move repeated items into an array.
-6. Remove the entry from that page's `REMAINING` list. When the list is empty, remove the `PortingNotice` from the page.
-7. Update "Migration status" in `README.md`.
+- Wrap critical sections in an error boundary so one failure does not blank the page.
+- Tests use Vitest and React Testing Library, in `*.test.tsx` beside the code. Test what a visitor sees and does: query by role and visible text, never component internals or class names.
+- New behaviour (navigation, toggles, forms) ships with a test.
 
-Copy text exactly. Do not rewrite Serena's bio, credentials, article titles, or dates, and do not invent content for placeholders. Some prototype copy is explicitly placeholder (for example the High Power "My story" paragraph); keep it as is and leave the prototype's note next to it.
+## Styling
 
-## Things to know
+- Design tokens are the custom properties on `:root`. Do not add hex values for anything they cover; they are what makes the dark scheme work.
+- All styles currently live in the global `src/styles/site.css`. Moving component styles into CSS Modules is planned but not agreed; see `docs/STATUS.md` and do not start it unasked.
+- `site.css` styles bare `section`, `header` and `footer`. Every `<section>` gets 92px vertical padding; use a `<div>` for full-bleed strips that should not.
+- The header logo is positioned from the `--topbar-h` property that `Header.tsx` measures at runtime. Check top bar or logo changes at both widths, scrolled and unscrolled.
 
-- The header logo is absolutely positioned and overlaps the hero. Its offset depends on the `--topbar-h` custom property, which `Header.tsx` measures and sets. The `scrolled` class on `<header>` shrinks it.
-- `site.css` styles bare `header`, `footer`, and `section` elements. A new `<section>` gets 92px vertical padding automatically; use a `<div>` when that is not wanted (the prototype does this for `.creds`, `.follow`, `.newsletter`).
-- `public/logo.svg` is a placeholder for the real badge logo.
-- The prototype's floating palette picker was deliberately not ported. Its colour variants remain in `site.css` until a palette is chosen.
-- Known visual bugs inherited from the prototype are listed in `README.md`. Fix them only when asked or as part of the task at hand, and say so when you do.
+## Security
 
-## Git
+- Never use `dangerouslySetInnerHTML`. React escapes text in JSX; keep it that way.
+- Never put external or user-supplied values into `href`, `src` or `style` without validating them (`javascript:` URLs are the usual hole).
+- Production sends a strict Content-Security-Policy from `netlify.toml`. A new external origin (font, image, script, embed, API) must be added there or it will work locally and be blocked when deployed. No inline `<script>` or `<style>` in `index.html`.
 
-- `main` is the default branch. Do work on a branch and open a pull request unless told otherwise.
-- Do not commit `node_modules/` or `dist/`.
+## Deployment
+
+Netlify, configured in `netlify.toml`: runs `npm run check`, publishes `dist/`, rewrites unknown paths to `index.html`, and sets security and cache headers.
