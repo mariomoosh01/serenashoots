@@ -13,12 +13,24 @@ Setup, scripts and project structure are in @README.md. Unfinished work, open de
 - Match the original design exactly. Do not improve or "fix" how anything looks, including visual bugs in the original: record them in `docs/STATUS.md` and report them instead.
 - Site copy is Serena's own. Do not reword it or invent text or images for placeholders.
 
-## Components
+## React principles
 
-- Keep components small and pure. No side effects, `new Date()` or `Math.random()` in a render body.
-- Favour composition (`children`, component props) over passing props down through layers.
-- Extract reusable logic into custom hooks (`useSomething`).
-- One component per file. As the app grows, organise by feature (`src/features/<name>/` holding its components, hooks, styles and tests) rather than by file type.
+- **Unidirectional data flow.** Data goes down as props; changes come up through event callbacks. Never mutate props or state; every state change is an immutable replacement.
+- **Composition over inheritance.** Build specialised UI by wrapping and nesting generic components with `children` or slot props. No class hierarchies, no multi-flag components.
+- **Inversion of control.** When a reusable component starts collecting configuration flags, hand control to the parent instead: render props, compound components or a custom hook.
+- **Render purity.** Same props and state must give the same JSX, with no side effects during render. No `new Date()` or `Math.random()` in a render body.
+
+## Design principles
+
+- **Single responsibility.** One clear job per component or hook. Keep data fetching, business logic and presentation in separate layers.
+- **Separation of concerns by feature.** As the app grows, group by domain slice (`src/features/<name>/` holding its components, hooks, styles, tests and API calls), not by technical type.
+- **Interface segregation.** Pass the specific primitives or narrow shape a component needs, not a whole domain object.
+- **Dependency inversion.** Depend on abstractions. Inject API clients through Context, and wrap third-party libraries (charts, date pickers, storage) in a thin adapter component or hook so they can be swapped.
+- **Rule of three.** Tolerate duplication across two components. Extract a shared component or hook on the third repetition, once the shared shape is clear.
+
+## Project conventions
+
+- One component per file. Extract reusable logic into custom hooks (`useSomething`).
 - Routes and shared links live in `src/data/site.ts`; never hard-code a path or social URL. Internal navigation uses `<Link>`, including hash links. `ScrollManager` owns scrolling.
 - Section `id`s are link targets for the nav and footer. Do not rename them.
 
@@ -28,10 +40,11 @@ Setup, scripts and project structure are in @README.md. Unfinished work, open de
 - Do not disable a lint rule to get a change through. Lint warnings fail the build.
 - Use `import type` for types. No enums or constructor parameter properties (`erasableSyntaxOnly`).
 
-## State and data
+## State and side effects
 
-- Keep state in the component that needs it. Lift it only to the closest common parent when siblings must share it.
-- Derive values during render. Do not mirror props or state into another `useState` kept in step with `useEffect`.
+- **Single source of truth.** Each piece of state lives in exactly one place; compute everything else during render. Never mirror props into state or keep two states in step with `useEffect`.
+- **Colocate state.** Keep it in the component that needs it. Lift it only to the closest common parent when siblings must share it.
+- **Escape-hatch discipline.** `useEffect` is only for synchronising with external systems (browser APIs, WebSockets, third-party DOM widgets). It is never an event handler and never a chain of state updates.
 - Use a lazy initialiser for expensive initial state: `useState(() => parse())`.
 - The site has no server data today. If it gains any, use TanStack Query rather than `useEffect` fetch chains, keep global UI state separate (Context or Zustand), and fetch independent data in parallel or at route level so there are no request waterfalls.
 
