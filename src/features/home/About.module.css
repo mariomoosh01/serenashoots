@@ -1,0 +1,8 @@
+.aboutGrid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:56px; align-items:center;}
+.aboutPhotos{display:grid; grid-template-columns:1fr; gap:14px; align-items:end;}
+.aboutPhotos .photo{border:2px solid var(--slate-deep);}
+.aboutPhotos .photo:first-child{aspect-ratio:4/5;}
+.aboutCopy p{font-size:16px; line-height:1.75; color:var(--ink); margin:0 0 20px;}
+@media (max-width:880px){
+  .aboutGrid{grid-template-columns:1fr;}
+}

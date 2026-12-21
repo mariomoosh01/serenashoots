@@ -1,0 +1,8 @@
+.follow{background:var(--slate-deep); color:#F4F1E6;}
+.follow :global(.wrap){padding:52px 32px; display:flex; justify-content:space-between; align-items:center; gap:28px; flex-wrap:wrap;}
+.follow h2{font-size:clamp(24px,2.8vw,32px); margin:0 0 8px; color:#F4F1E6;}
+.follow p{margin:0; color:#C6CDD3; font-size:15px;}
+.followHandles{display:flex; gap:22px; flex-wrap:wrap;}
+.followHandles a{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:15px; letter-spacing:0.03em; text-transform:uppercase; text-decoration:none; color:#F4F1E6; border-bottom:2px solid var(--tan); padding-bottom:3px;}
+.followHandles a:hover{color:var(--tan);}
+html body .followHandles a:hover{color:#fff;}

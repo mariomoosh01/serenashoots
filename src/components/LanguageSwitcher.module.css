@@ -1,0 +1,9 @@
+/*
+  Not part of the original design: added with Spanish support. It borrows the
+  top bar's label type and colours so it reads as part of that bar.
+*/
+.switcher{display:flex; align-items:center; gap:10px; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:12.5px; letter-spacing:0.12em; text-transform:uppercase;}
+.switcher a{color:#C6D6E4; text-decoration:none; padding-bottom:1px; border-bottom:2px solid transparent;}
+.switcher a:hover{color:#fff;}
+.switcher a:focus-visible{outline:2px solid #F4F1E6; outline-offset:2px;}
+.current{color:#F4F1E6; padding-bottom:1px; border-bottom:2px solid var(--tan);}

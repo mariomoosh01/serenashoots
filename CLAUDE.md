@@ -12,6 +12,7 @@ Setup, scripts and project structure are in @README.md. Unfinished work, open de
 
 - Match the original design exactly. Do not improve or "fix" how anything looks, including visual bugs in the original: record them in `docs/STATUS.md` and report them instead.
 - Site copy is Serena's own. Do not reword it or invent text or images for placeholders.
+- The language switcher, the 404 page and the error fallback are the only UI not in the original. Do not add more without asking.
 
 ## React principles
 
@@ -31,8 +32,21 @@ Setup, scripts and project structure are in @README.md. Unfinished work, open de
 ## Project conventions
 
 - One component per file. Extract reusable logic into custom hooks (`useSomething`).
-- Routes and shared links live in `src/data/site.ts`; never hard-code a path or social URL. Internal navigation uses `<Link>`, including hash links. `ScrollManager` owns scrolling.
+- Code is organised by feature: `src/features/<name>/` holds a page, its sections, their CSS Modules and its `data.ts`. `src/components/` is only for pieces used by more than one feature.
+- Routes and shared links live in `src/data/site.ts`; never hard-code a path or social URL. `ScrollManager` owns scrolling.
+- Internal navigation uses `<LocaleLink>` (never a bare `<Link>`), including hash links. Write paths without a language prefix (`/shooting`, `/#about`, `#contact`).
 - Section `id`s are link targets for the nav and footer. Do not rename them.
+
+## Languages (i18n)
+
+- English is the default at `/`; Spanish lives under `/es`. The URL is the single source of truth for the language: no global language state, no localStorage, no browser auto-detection.
+- All visible text, `aria-label`s, `alt` text and page titles come from `useT()` with a key from `src/i18n/locales/en.ts`. Never write a user-facing string literal in a component.
+- Adding or changing text means editing **both** `en.ts` and `es.ts` in the same change. `es.ts` is typed against `en.ts`, so a missing key fails the build. English text changes still need asking first.
+- Not translated, and kept in `data.ts` files instead: names of people, brands and publications, official badge and discipline names, URLs, figures, and the titles of published articles.
+- Dates are stored as ISO strings and shown with `formatDate()`; never hard-code a formatted date.
+- Only `src/i18n/` may import `i18next` or `react-i18next`. Everything else uses `useT()`, `useLocale()` and `<LocaleLink>`.
+- The Spanish copy is a draft awaiting native review (see `docs/STATUS.md`). Do not present it as final.
+- Check every text change in both languages at 390px: Spanish runs longer and is where layouts break first.
 
 ## Types and linting
 
@@ -64,10 +78,11 @@ Setup, scripts and project structure are in @README.md. Unfinished work, open de
 
 - Component styles go in a CSS Module beside the component (`Header.tsx` + `Header.module.css`), with camelCase class names, joined with `cx()` from `src/lib/cx.ts`.
 - Global CSS is only `src/styles/`: `tokens.css` (custom properties), `base.css` (element defaults), `utilities.css` (shared classes: `wrap`, `display`, `tag`, `btn*`, `section-head`, `band-*`, `on-dark`). Use those by plain name; to adjust one inside a module write `.parent :global(.tag)`.
-- `legacy.css` holds the original rules for sections not ported yet. When porting a section, move its rules into the new module and delete them there. Never add to it.
 - A component is sized by its parent: accept a `className` prop (as `PhotoSlot` does) rather than reaching into another component's classes.
 - Colours come from the tokens. Do not add hex values for anything they cover; they are what makes the dark scheme work.
-- Specificity is load-bearing. Several original rules win only because of their selector shape (`html body header .ddMenu a`), so keep a rule's selector shape when moving it, and prove the result with before/after screenshots that are pixel-identical at 1280, 760 and 390px in light and dark.
+- Specificity is load-bearing. Several original rules win only because of their selector shape (`html body header .ddMenu a`), so keep a rule's selector shape when moving it, and prove a refactor with before/after screenshots that are pixel-identical at 1280, 760 and 390px in light and dark.
+- Where the original sets a style inline (`style="margin-bottom:24px"`), keep it inline as a `style` object. Moving it to a class would let another rule override it.
+- Judge layout with the real fonts loaded. With fallback fonts the condensed headings are much wider and grids overflow that are fine in production.
 - `base.css` gives every `<section>` 92px vertical padding; use a `<div>` for full-bleed strips that should not have it.
 - The header logo is positioned from the `--topbar-h` property that `Header.tsx` measures at runtime. Check top bar or logo changes at all widths, scrolled and unscrolled.
 

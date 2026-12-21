@@ -18,6 +18,8 @@ nav.links a:hover, nav.links a.active{color:var(--slate-deep); border-color:var(
 .topbar{background:var(--slate-deep);}
 .topbarInner{max-width:1180px; margin:0 auto; padding:6px 32px; display:flex; justify-content:space-between; align-items:center; gap:16px;}
 .topbarLabel{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:12.5px; letter-spacing:0.12em; text-transform:uppercase; color:#C6D6E4;}
+/* Groups the social icons with the language switcher (the switcher is not in the original). */
+.topbarRight{display:flex; align-items:center; gap:14px;}
 .topbarSocial{display:flex; gap:4px;}
 .topbarSocial a{width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#F4F1E6; text-decoration:none; transition:background .15s ease,color .15s ease;}
 .topbarSocial a:hover{background:rgba(244,241,230,0.16); color:var(--tan);}

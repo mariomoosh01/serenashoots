@@ -1,0 +1,12 @@
+.feedHead{display:flex; justify-content:space-between; align-items:flex-end; gap:24px; flex-wrap:wrap; margin-bottom:32px;}
+.feedHead :global(.section-head){margin-bottom:0;}
+.feedLinks{display:flex; gap:12px; flex-wrap:wrap;}
+.feedGrid{display:grid; grid-template-columns:repeat(6,1fr); gap:10px;}
+.feedTile{position:relative; aspect-ratio:1/1; display:block; border:2px solid var(--slate-deep); overflow:hidden; text-decoration:none;}
+.feedTile .photo{position:absolute; inset:0;}
+.feedTile .feedMeta{position:absolute; left:0; right:0; bottom:0; padding:8px 10px; background:rgba(15,32,54,0.82); color:#F1EEE3; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:12.5px; letter-spacing:0.05em; text-transform:uppercase;}
+.feedTile:hover{border-color:var(--tan);}
+.feedNote{margin-top:18px; font-size:13px; color:var(--ink-soft);}
+@media (max-width:900px){
+  .feedGrid{grid-template-columns:repeat(3,1fr);}
+}

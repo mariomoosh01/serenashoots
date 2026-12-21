@@ -4,48 +4,45 @@ Working notes for contributors. Keep this file current as work lands.
 
 ## Background
 
-The site is being rebuilt in React from a static HTML prototype of three pages (`index.html`, `shooting.html`, `high-power.html`) that share one stylesheet. The prototype is not in this repository.
+The site was rebuilt in React from a static HTML prototype of three pages (`index.html`, `shooting.html`, `high-power.html`) that shared one stylesheet. The prototype is not in this repository.
 
-## Migration status
+## Done
 
-Done:
+- All three pages are fully ported: every section of Home, Shooting and High Power.
+- Styles: tokens, element defaults and shared utility classes are global (`src/styles/`); everything else is in CSS Modules beside its component. The original rules were moved mechanically, keeping selector shapes.
+- English and Spanish (`/` and `/es`), with a language switcher, per-language page titles, `<html lang>` and date formats.
+- Error boundary around page content.
+- Netlify configuration (`netlify.toml`). Not yet connected to a Netlify site or deployed.
+- Strict TypeScript, lint with warnings as errors, 25 tests (routing, section order, dates, footer, mobile menu, both languages, translation completeness).
 
-- Vite + React + TypeScript + React Router setup
-- Styles: design tokens, element defaults and shared utility classes are global (`src/styles/`); Header, Footer, PageHero, PhotoSlot and the Home hero use CSS Modules. Verified pixel-identical to the single-stylesheet version across 118 screenshots (4 pages, 3 widths, light and dark, plus scrolled, hover, focus and menu states).
-- `src/styles/legacy.css` holds the original rules for the sections listed below. Each port moves its rules into a CSS Module; the file is deleted when empty.
-- Shared layout: header (sticky, logo that shrinks on scroll, Shooting dropdown, mobile menu) and footer
-- Home hero, and the page banner on Shooting and High Power
-- Netlify configuration (`netlify.toml`): build, SPA rewrite, security and cache headers. Not yet connected to a Netlify site or deployed.
-- Strict TypeScript, lint with warnings as errors, Vitest + React Testing Library with routing and menu tests
+## How the port was verified, and its limit
 
-Not yet in place:
+- Text, links, section order and `id`s were checked against the prototype's markup.
+- Pages were reviewed in a browser with the real fonts at 1280, 760 and 390px, in English and Spanish, light and dark.
+- **Not done:** a pixel comparison against the prototype itself. The prototype could be read but not exported or rendered from this environment, so "matches the original" rests on the copied CSS rules and markup, not on a side-by-side image diff. Compare the two visually before launch.
 
-- Error boundaries (none exist yet)
-- When the social feed, newsletter form or any third-party embed becomes real, its origin must be added to the Content-Security-Policy
+## Needs a decision or input from the owner
 
-Still to port (each page lists these on screen until they are done):
+- **Spanish copy is a draft.** It was written during the build and has not been reviewed by a native speaker or by Serena. Her bio, services and journal excerpt are in her voice, so she should approve them.
+- **Hero role separator.** The prototype's CSS reads `content:" \\2022 "`, which a browser shows as the literal text `\2022` between the roles. The port shows a bullet (•) instead. Confirm which is intended.
+- **Logo.** `public/logo.svg` is a placeholder. Add the real badge to `public/`, then update `LOGO_SRC` in `src/data/site.ts` and the favicon link in `index.html`.
+- **Photos.** Every photo is a placeholder (`PhotoSlot`).
+- **Colour palette.** The prototype had a floating picker for previewing options; it was not ported and its widget styles were dropped. The colour variants remain in `tokens.css`. Once one is chosen, make it the `:root` default and delete the variants.
+- **Top-bar social icons** all link to `#`, as in the prototype.
+- **Two portfolio articles** (American Handgunner, Deer & Deer Hunting) link to `#`, as in the prototype.
+- **Newsletter form and social feed** are static mock-ups with nothing behind them. When either becomes real, add its origin to the Content-Security-Policy in `netlify.toml`.
+- **Language switcher placement** (top bar, right of the social icons) is new UI that the original design does not have.
+- **Copyright year** is computed from the current date; the prototype hard-codes 2026.
+- **Meta description** in `index.html` was written during the build and is English only.
 
-- **Home:** credentials strip, social feed, about, services, published portfolio, photography showcase, journal, Shooting Insider, follow strip, newsletter signup
-- **Shooting:** highlights, disciplines grid
-- **High Power:** stat row, story section, photo grid
+## Known issues inherited from the prototype
 
-When a page is complete, remove its `PortingNotice`. When all are complete, delete `src/components/PortingNotice.tsx`.
+Kept as they are, per the "match the original exactly" rule:
 
-## Assets
-
-- `public/logo.svg` is a placeholder. To use the real badge logo, add the file to `public/` (for example `public/logo.png`), then update `LOGO_SRC` in `src/data/site.ts` and the favicon link in `index.html`.
-- All photos are placeholders, rendered with `PhotoSlot`.
-
-## Open decisions
-
-- **Colour palette.** The prototype has a floating colour picker for previewing options. It was not ported. The variants remain in `tokens.css` (`html:root[data-bg="..."]` and `[data-palette="..."]`); the default is cream with navy and red. Once a palette is chosen, make it the `:root` default in `tokens.css` and delete the variants there and the `.pal` rules in `legacy.css`.
-- **Top-bar social icons.** All four link to `#`, as in the prototype.
-- **Newsletter form and social feed.** Both are static mock-ups with nothing behind them.
-
-## Known issues
-
-Inherited from the prototype's CSS and not yet fixed:
-
-- The last breadcrumb item on sub pages (the current page name) is dark text on the dark banner and is close to invisible.
+- The last breadcrumb item on sub pages (the current page name) is dark text on the dark banner and is close to invisible in the light scheme.
 - In the mobile menu, the Shooting sub-links are light text on the light background and cannot be read.
 - On narrow screens the large logo overlaps the first item of the open mobile menu.
+- Dark scheme: headings, the active nav link, stat figures and outlined buttons use `--slate-deep`, which the dark scheme sets to a near-black, so they almost disappear against the dark background.
+- On phones, the "Read" label under each portfolio article stretches to full width, so its red underline spans the row.
+- The hero's "Hero photo goes here" label sits behind the heading text.
+- Unused styles from the prototype (`.tile*`, `.pubs*`, `.brand-name`) were not carried over.
