@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { LOGO_ALT, LOGO_SRC, ROUTES, SHOOTING_MENU } from '../data/site'
+import { cx } from '../lib/cx'
+import styles from './Header.module.css'
 
 /** Past this scroll offset the overlapping logo shrinks into the nav bar. */
 const SCROLLED_AT = 60
@@ -37,12 +39,12 @@ export default function Header() {
   const closeMenu = () => setMenuOpen(false)
 
   return (
-    <header ref={headerRef} className={scrolled ? 'scrolled' : undefined}>
-      <div className="topbar" ref={topbarRef}>
-        <div className="topbar-inner">
-          <span className="topbar-label">Follow along</span>
+    <header ref={headerRef} className={cx(styles.header, scrolled && styles.scrolled)}>
+      <div className={styles.topbar} ref={topbarRef}>
+        <div className={styles.topbarInner}>
+          <span className={styles.topbarLabel}>Follow along</span>
           {/* TODO: the original top-bar icons all link to "#". Point them at real profiles. */}
-          <div className="topbar-social">
+          <div className={styles.topbarSocial}>
             <a href="#" aria-label="Serena Shoots on Instagram" title="Instagram">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="2" y="2" width="20" height="20" rx="5" />
@@ -70,9 +72,9 @@ export default function Header() {
         </div>
       </div>
 
-      <div className="nav-row">
+      <div className={styles.navRow}>
         <Link
-          className="brand"
+          className={styles.brand}
           to={onHome ? '/#top' : ROUTES.home}
           aria-label={onHome ? 'Serena Shoots, back to top' : 'Serena Shoots, home'}
           onClick={closeMenu}
@@ -81,7 +83,7 @@ export default function Header() {
         </Link>
 
         <button
-          className="nav-toggle"
+          className={styles.navToggle}
           aria-expanded={menuOpen}
           aria-controls="primaryNav"
           onClick={() => setMenuOpen((open) => !open)}
@@ -90,21 +92,21 @@ export default function Header() {
         </button>
 
         <nav
-          className={menuOpen ? 'links open' : 'links'}
+          className={cx(styles.links, menuOpen && styles.open)}
           id="primaryNav"
           aria-label="Primary"
           onClick={closeMenu}
         >
-          <Link to={onHome ? '/#top' : ROUTES.home} className={onHome ? 'active' : undefined}>
+          <Link to={onHome ? '/#top' : ROUTES.home} className={onHome ? styles.active : undefined}>
             Home
           </Link>
           <Link to="/#about">About</Link>
           <Link to="/#work">Portfolio</Link>
-          <div className="dd">
-            <Link to={ROUTES.shooting} className={onShooting ? 'active' : undefined}>
+          <div className={styles.dd}>
+            <Link to={ROUTES.shooting} className={onShooting ? styles.active : undefined}>
               Shooting
             </Link>
-            <div className="dd-menu">
+            <div className={styles.ddMenu}>
               {SHOOTING_MENU.map((item) => (
                 <Link key={item.to} to={item.to}>
                   {item.label}
@@ -117,7 +119,7 @@ export default function Header() {
           <Link to="#contact">Contact</Link>
         </nav>
 
-        <Link className="nav-cta" to="/#subscribe">
+        <Link className={styles.navCta} to="/#subscribe">
           Subscribe
         </Link>
       </div>

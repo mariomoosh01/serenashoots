@@ -49,10 +49,14 @@ Setup, scripts and project structure are in @README.md. Unfinished work, open de
 
 ## Styling
 
-- Design tokens are the custom properties on `:root`. Do not add hex values for anything they cover; they are what makes the dark scheme work.
-- All styles currently live in the global `src/styles/site.css`. Moving component styles into CSS Modules is planned but not agreed; see `docs/STATUS.md` and do not start it unasked.
-- `site.css` styles bare `section`, `header` and `footer`. Every `<section>` gets 92px vertical padding; use a `<div>` for full-bleed strips that should not.
-- The header logo is positioned from the `--topbar-h` property that `Header.tsx` measures at runtime. Check top bar or logo changes at both widths, scrolled and unscrolled.
+- Component styles go in a CSS Module beside the component (`Header.tsx` + `Header.module.css`), with camelCase class names, joined with `cx()` from `src/lib/cx.ts`.
+- Global CSS is only `src/styles/`: `tokens.css` (custom properties), `base.css` (element defaults), `utilities.css` (shared classes: `wrap`, `display`, `tag`, `btn*`, `section-head`, `band-*`, `on-dark`). Use those by plain name; to adjust one inside a module write `.parent :global(.tag)`.
+- `legacy.css` holds the original rules for sections not ported yet. When porting a section, move its rules into the new module and delete them there. Never add to it.
+- A component is sized by its parent: accept a `className` prop (as `PhotoSlot` does) rather than reaching into another component's classes.
+- Colours come from the tokens. Do not add hex values for anything they cover; they are what makes the dark scheme work.
+- Specificity is load-bearing. Several original rules win only because of their selector shape (`html body header .ddMenu a`), so keep a rule's selector shape when moving it, and prove the result with before/after screenshots that are pixel-identical at 1280, 760 and 390px in light and dark.
+- `base.css` gives every `<section>` 92px vertical padding; use a `<div>` for full-bleed strips that should not have it.
+- The header logo is positioned from the `--topbar-h` property that `Header.tsx` measures at runtime. Check top bar or logo changes at all widths, scrolled and unscrolled.
 
 ## Security
 

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import PhotoSlot from '../components/PhotoSlot'
 import PortingNotice from '../components/PortingNotice'
+import styles from './Home.module.css'
 
 /** Home page sections of the original index.html that are not ported yet, in page order. */
 const REMAINING = [
@@ -27,8 +28,9 @@ const CameraIcon = () => (
 export default function Home() {
   return (
     <>
-      <section className="hero" id="top">
+      <section className={styles.hero} id="top">
         <PhotoSlot
+          className={styles.heroPhoto}
           label={
             <>
               <CameraIcon />
@@ -36,20 +38,20 @@ export default function Home() {
             </>
           }
         />
-        <div className="hero-scrim" />
-        <div className="hero-inner">
+        <div className={styles.heroScrim} />
+        <div className={styles.heroInner}>
           <div>
-            <span className="hero-tag">Field-Tested</span>
+            <span className={styles.heroTag}>Field-Tested</span>
             <h1 className="display">Serena Juchnowski</h1>
-            <p className="roles">
+            <p className={styles.roles}>
               <span>Outdoor Writer</span>
               <span>Competitive Shooter</span>
               <span>Hunter</span>
             </p>
-            <p className="lede">
+            <p className={styles.lede}>
               Stories, field experience, and gear insights from the firing line to the backcountry.
             </p>
-            <div className="cta-row">
+            <div className={styles.ctaRow}>
               <Link to="/#work" className="btn btn-solid">
                 Read Articles
               </Link>

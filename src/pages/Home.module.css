@@ -1,0 +1,14 @@
+/* Hero */
+.hero{position:relative; overflow:visible; border-bottom:2px solid var(--slate-deep);}
+/* Two classes so this beats PhotoSlot's own `position:relative` whatever the load order. */
+.hero .heroPhoto{position:absolute; inset:0; overflow:hidden;}
+.heroScrim{position:absolute; inset:0; background:linear-gradient(100deg, rgba(21,32,45,0.92) 22%, rgba(21,32,45,0.5) 60%, rgba(21,32,45,0.2) 100%);}
+.heroInner{position:relative; max-width:1180px; margin:0 auto; padding:104px 32px 92px;}
+.heroInner > div{max-width:640px;}
+.heroTag{display:inline-block; background:var(--tan); color:#fff; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:12.5px; letter-spacing:0.1em; text-transform:uppercase; padding:6px 14px; margin-bottom:20px;}
+.hero h1{font-size:clamp(44px,7vw,80px); margin:0 0 18px; color:#F4F1E6;}
+.roles{font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:18px; letter-spacing:0.03em; text-transform:uppercase; color:#C6D6E4; margin:0 0 22px;}
+.roles span::after{content:" \2022 "; color:rgba(241,238,227,0.45);}
+.roles span:last-child::after{content:"";}
+.hero .lede{font-size:16.5px; color:#D3D8DC; margin:0 0 32px; max-width:48ch;}
+.ctaRow{display:flex; gap:14px; flex-wrap:wrap;}

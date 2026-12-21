@@ -1,0 +1,17 @@
+/* Element defaults. No classes here. */
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0; background:var(--canvas); color:var(--ink); font-family:'Inter',sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased;}
+img{max-width:100%; display:block;}
+a{color:inherit;}
+::selection{background:var(--tan); color:#fff;}
+a:focus-visible, button:focus-visible, input:focus-visible{outline:2px solid var(--focus); outline-offset:3px;}
+
+/* Every <section> is a padded band. Use a <div> for strips that should not be. */
+section{padding:92px 0;}
+
+/* Keep hash targets clear of the sticky header. */
+[id]{scroll-margin-top:140px;}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
