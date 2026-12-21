@@ -11,6 +11,7 @@ Setup, scripts and project structure are in @README.md. Unfinished work, open de
 ## Design
 
 - Match the original design exactly. Do not improve or "fix" how anything looks, including visual bugs in the original: record them in `docs/STATUS.md` and report them instead.
+- Fixing an original visual bug needs the owner's approval first. Approved fixes are listed under "Approved departures from the original" in `docs/STATUS.md`; mark each one with a `Fix:` comment in the CSS so it is not mistaken for original styling.
 - Site copy is Serena's own. Do not reword it or invent text or images for placeholders.
 - The language switcher, the 404 page and the error fallback are the only UI not in the original. Do not add more without asking.
 

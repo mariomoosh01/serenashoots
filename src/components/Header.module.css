@@ -52,4 +52,9 @@ html body header .ddMenu a:hover{background:rgba(244,241,230,0.12); color:#fff;}
   nav.links{display:none; flex-direction:column; gap:0; width:100%; order:3; padding-top:14px; margin-top:10px; border-top:1px solid var(--hairline);}
   nav.links.open{display:flex;}
   nav.links a{padding:12px 0; border-bottom:1px solid var(--hairline);}
+  /* Fix: the dropdown's cream text and hover fill are for its dark desktop panel; on the light mobile menu use the nav colours. */
+  html body header .ddMenu a{color:var(--ink-soft);}
+  html body header .ddMenu a:hover{color:var(--slate-deep); background:transparent;}
+  /* Fix: shrink the logo while the menu is open so it does not cover the first link. */
+  header.menuOpen .brand img{width:48px; height:48px; border-width:2px; box-shadow:none;}
 }

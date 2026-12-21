@@ -2,7 +2,7 @@
 .pageHero :global(.tag){display:block; margin-bottom:14px; color:#F0959A;}
 .pageHero h1{font-size:clamp(44px,7vw,80px); margin:0 0 16px; color:#F4F1E6;}
 .pageHero .lede{font-size:17px; color:#D3D8DC; margin:0; max-width:56ch;}
-.crumbs{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:22px;}
+.crumbs{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:13px; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:22px; color:#F4F1E6;}
 .crumbs a{color:#C6D6E4; text-decoration:none; border-bottom:1px solid rgba(198,214,228,0.4);}
 .crumbs a:hover{color:#fff;}
 .crumbs span{color:rgba(198,214,228,0.6); margin:0 8px;}

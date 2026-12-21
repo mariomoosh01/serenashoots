@@ -8,4 +8,6 @@
 .workList .readLink{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:13px; letter-spacing:0.03em; text-transform:uppercase; text-decoration:none; color:var(--slate-deep); border-bottom:2px solid var(--tan); white-space:nowrap;}
 @media (max-width:700px){
   .workList li{grid-template-columns:1fr; row-gap:6px;}
+  /* Fix: keep the label, and its underline, as wide as the word. */
+  .workList .readLink{justify-self:start;}
 }
