@@ -1,72 +1,33 @@
 # CLAUDE.md
 
-Guidance for Claude when working in this repository.
+Setup, scripts and project structure are in @README.md. This file only covers what is not obvious from the code.
 
-## What this is
+## Before finishing a change
 
-Portfolio site for Serena Juchnowski (outdoor writer, competitive shooter, photographer), brand name "Serena Shoots". It is being ported from a static HTML prototype (`index.html`, `shooting.html`, `high-power.html`, one shared `site.css`) into a React single-page app. The prototype is not in this repo; the person you are working with can share it.
+- `npm run build` and `npm run lint` must both pass with no warnings.
+- There are no tests. Check affected pages in a browser at desktop width and at about 390px.
 
-`docs/STATUS.md` has the migration status, open decisions, and known issues. Read it before starting a porting task and update it when the status changes. `README.md` is the public-facing overview: keep it about the site and how to run it, and keep migration notes out of it.
+## Rules
 
-## Commands
+- Routes and shared links live in `src/data/site.ts`. Never hard-code a path or social URL in a component.
+- Internal navigation uses `<Link>`, including hash links (`/#about`, `#contact`). `ScrollManager` does the scrolling; do not add scroll code to pages.
+- All styling goes in `src/styles/site.css`. No CSS modules, Tailwind, CSS-in-JS or UI libraries unless asked.
+- Use the colour custom properties on `:root` (`--canvas`, `--ink`, `--slate-deep`, `--tan`, and so on). Do not add hex values for anything they cover; they are what makes the dark scheme work.
+- Section `id`s are link targets for the nav and footer. Do not rename them.
+- Site copy is Serena's own. Do not reword bios, credentials, article titles or dates, and do not invent text or images for placeholders.
+- No new dependencies without asking.
 
-```bash
-npm install        # first time
-npm run dev        # dev server with hot reload
-npm run build      # tsc -b, then vite build to dist/
-npm run lint       # oxlint
-npm run preview    # serve dist/
-```
+## Gotchas
 
-There is no test suite yet. Before calling a change done, run `npm run build` and `npm run lint` (both must be clean) and look at the affected pages in a browser at desktop width and at about 390px wide.
+- `site.css` styles bare `section`, `header` and `footer` elements. Every `<section>` gets 92px vertical padding; use a `<div>` for full-bleed strips that should not.
+- The header logo is absolutely positioned from the `--topbar-h` custom property that `Header.tsx` measures at runtime. Changes to the top bar or logo need checking at both widths, scrolled and unscrolled.
+- oxlint enforces render purity: no `new Date()` or `Math.random()` in a component body.
+- TypeScript runs with `verbatimModuleSyntax` and `erasableSyntaxOnly`: use `import type` for types, and no enums or parameter properties.
 
-## Stack
+## Work tracking
 
-React 19, TypeScript (strict, `verbatimModuleSyntax`, `erasableSyntaxOnly`), Vite, React Router (`BrowserRouter`, declarative `<Routes>`), oxlint. Plain global CSS. No CSS framework, no state library, no data fetching.
-
-## Layout of the code
-
-- `src/main.tsx`: entry; mounts the router and imports `styles/site.css`.
-- `src/App.tsx`: the route table. Every route renders inside `components/Layout.tsx`.
-- `src/components/`: shared pieces (`Header`, `Footer`, `Layout`, `ScrollManager`, `PageHero`, `PhotoSlot`, `PortingNotice`).
-- `src/pages/`: one file per route.
-- `src/data/site.ts`: routes, nav, social links, footer links, logo path, contact email.
-- `src/styles/site.css`: the single global stylesheet.
-- `public/`: static files served from `/`.
-
-## Conventions
-
-- **Routes and shared links come from `src/data/site.ts`** (`ROUTES`, `SOCIAL`, and so on). Do not hard-code them in components.
-- **Internal links use `<Link>`** from `react-router-dom`. Home-page sections are `/#about`, `/#work`, `/#journal`, `/#subscribe`, `/#photography`; the footer is `#contact` on every page. `ScrollManager` handles the scrolling. External links and `mailto:` use `<a>`.
-- **Keep the prototype's CSS class names** and its markup structure when porting, so `site.css` keeps applying unchanged. Put new styles in `site.css` under a section comment. Do not add CSS modules, Tailwind, or styled-components unless asked.
-- **Colours come from the CSS custom properties** on `:root` (`--canvas`, `--panel`, `--ink`, `--slate`, `--slate-deep`, `--moss`, `--tan`, `--hairline`). Do not introduce new hex values for things those cover. There is a dark scheme via `prefers-color-scheme` and `data-theme`.
-- **Fonts:** Barlow Condensed for display text and labels, Inter for body. Loaded from Google Fonts in `index.html`.
-- **Repeated content goes in typed arrays** and is rendered with `.map()` (work list, journal entries, services, stats), kept in the page file unless more than one page needs it.
-- **Photos are placeholders.** Use `<PhotoSlot>`; its size comes from the grid class around it.
-- Components are function components with a default export, one per file, with a `Props` type above them. Use `import type` for type-only imports.
-- Components must stay pure during render (oxlint enforces this): no `new Date()` or `Math.random()` in the render body.
-
-## Porting a section from the prototype
-
-1. Copy the section's markup into the page component and convert it to JSX (`class` to `className`, self-close void tags, inline `style` strings to objects, `stroke-width` to `strokeWidth`).
-2. Replace HTML entities with real characters. In string props use escapes, for example `'\u2011'` for the non-breaking hyphen used in "200‑Yard".
-3. Change `href="index.html#x"` and `href="shooting.html"` style links to `<Link>` with the routes above.
-4. Keep section `id`s exactly as they are; nav and footer links depend on them.
-5. Move repeated items into an array.
-6. Remove the entry from that page's `REMAINING` list. When the list is empty, remove the `PortingNotice` from the page.
-7. Update "Migration status" in `docs/STATUS.md`.
-
-Copy text exactly. Do not rewrite Serena's bio, credentials, article titles, or dates, and do not invent content for placeholders. Some prototype copy is explicitly placeholder (for example the High Power "My story" paragraph); keep it as is and leave the prototype's note next to it.
-
-## Things to know
-
-- The header logo is absolutely positioned and overlaps the hero. Its offset depends on the `--topbar-h` custom property, which `Header.tsx` measures and sets. The `scrolled` class on `<header>` shrinks it.
-- `site.css` styles bare `header`, `footer`, and `section` elements. A new `<section>` gets 92px vertical padding automatically; use a `<div>` when that is not wanted (the prototype does this for `.creds`, `.follow`, `.newsletter`).
-- `public/logo.svg` is a placeholder for the real badge logo.
-- The prototype's floating palette picker was deliberately not ported. Its colour variants remain in `site.css` until a palette is chosen.
-- Known visual bugs inherited from the prototype are listed in `docs/STATUS.md`. Fix them only when asked or as part of the task at hand, and say so when you do.
+Unfinished sections, open decisions and known bugs are in `docs/STATUS.md`. Read it before starting, update it in the same change, and keep that material out of the README.
 
 ## Git
 
-- `main` is the default branch. Do work on a branch and open a pull request unless told otherwise.
-- Do not commit `node_modules/` or `dist/`.
+Branch from `main` and open a pull request; do not push to `main`. `gh pr create` does not work in cloud sessions, so use `gh api repos/mariomoosh01/serenashoots/pulls`.
