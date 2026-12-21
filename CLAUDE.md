@@ -6,7 +6,7 @@ Guidance for Claude when working in this repository.
 
 Portfolio site for Serena Juchnowski (outdoor writer, competitive shooter, photographer), brand name "Serena Shoots". It is being ported from a static HTML prototype (`index.html`, `shooting.html`, `high-power.html`, one shared `site.css`) into a React single-page app. The prototype is not in this repo; the person you are working with can share it.
 
-`README.md` has the migration status, open decisions, and known issues. Read it before starting a porting task and update it when the status changes.
+`docs/STATUS.md` has the migration status, open decisions, and known issues. Read it before starting a porting task and update it when the status changes. `README.md` is the public-facing overview: keep it about the site and how to run it, and keep migration notes out of it.
 
 ## Commands
 
@@ -54,7 +54,7 @@ React 19, TypeScript (strict, `verbatimModuleSyntax`, `erasableSyntaxOnly`), Vit
 4. Keep section `id`s exactly as they are; nav and footer links depend on them.
 5. Move repeated items into an array.
 6. Remove the entry from that page's `REMAINING` list. When the list is empty, remove the `PortingNotice` from the page.
-7. Update "Migration status" in `README.md`.
+7. Update "Migration status" in `docs/STATUS.md`.
 
 Copy text exactly. Do not rewrite Serena's bio, credentials, article titles, or dates, and do not invent content for placeholders. Some prototype copy is explicitly placeholder (for example the High Power "My story" paragraph); keep it as is and leave the prototype's note next to it.
 
@@ -64,7 +64,7 @@ Copy text exactly. Do not rewrite Serena's bio, credentials, article titles, or 
 - `site.css` styles bare `header`, `footer`, and `section` elements. A new `<section>` gets 92px vertical padding automatically; use a `<div>` when that is not wanted (the prototype does this for `.creds`, `.follow`, `.newsletter`).
 - `public/logo.svg` is a placeholder for the real badge logo.
 - The prototype's floating palette picker was deliberately not ported. Its colour variants remain in `site.css` until a palette is chosen.
-- Known visual bugs inherited from the prototype are listed in `README.md`. Fix them only when asked or as part of the task at hand, and say so when you do.
+- Known visual bugs inherited from the prototype are listed in `docs/STATUS.md`. Fix them only when asked or as part of the task at hand, and say so when you do.
 
 ## Git
 
