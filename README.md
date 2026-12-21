@@ -12,7 +12,7 @@ It presents her competition record, published work, photography, journal, and se
 - [Vitest](https://vitest.dev) and [React Testing Library](https://testing-library.com/react) for tests
 - [oxlint](https://oxc.rs/docs/guide/usage/linter) for linting
 - [Netlify](https://www.netlify.com) for hosting
-- Plain CSS with custom properties for theming, including a dark colour scheme
+- [CSS Modules](https://github.com/css-modules/css-modules) for component styles, with CSS custom properties for theming and a dark colour scheme
 
 ## Getting started
 
@@ -59,10 +59,11 @@ public/                 Static files served from the site root
 src/
   main.tsx              Application entry point
   App.tsx               Route definitions
-  components/           Shared UI: layout, header, footer, page banner
+  components/           Shared UI: layout, header, footer, page banner (each with its CSS Module)
   data/site.ts          Routes, navigation, social and footer links
+  lib/                  Small shared helpers
   pages/                One component per route
-  styles/site.css       Global stylesheet and design tokens
+  styles/               Global CSS: design tokens, element defaults, shared utility classes
   test/setup.ts         Test environment setup
 docs/                   Project notes for contributors
 ```
@@ -79,7 +80,7 @@ Home page sections are addressable by hash, for example `/#about`, `/#work`, and
 
 ## Design
 
-Colours are defined once as CSS custom properties in `src/styles/site.css` and used throughout. Typography is Barlow Condensed for headings and labels and Inter for body text, both loaded from Google Fonts.
+Colours are defined once as CSS custom properties in `src/styles/tokens.css` and used throughout. Each component keeps its own styles in a CSS Module beside it, so class names cannot clash between components. Typography is Barlow Condensed for headings and labels and Inter for body text, both loaded from Google Fonts.
 
 ## Deployment
 

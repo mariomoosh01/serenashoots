@@ -1,5 +1,6 @@
 import { Fragment } from 'react'
 import { Link } from 'react-router-dom'
+import styles from './PageHero.module.css'
 
 type Crumb = { label: string; to?: string }
 
@@ -14,9 +15,9 @@ type PageHeroProps = {
 /** Dark banner at the top of every sub page (Shooting, High Power, ...). */
 export default function PageHero({ crumbs, tag, title, lede }: PageHeroProps) {
   return (
-    <section className="page-hero">
+    <section className={styles.pageHero}>
       <div className="wrap">
-        <div className="crumbs">
+        <div className={styles.crumbs}>
           {crumbs.map((crumb, i) => (
             <Fragment key={crumb.label}>
               {i > 0 && <span>/</span>}
@@ -26,7 +27,7 @@ export default function PageHero({ crumbs, tag, title, lede }: PageHeroProps) {
         </div>
         <span className="tag">{tag}</span>
         <h1 className="display">{title}</h1>
-        <p className="lede">{lede}</p>
+        <p className={styles.lede}>{lede}</p>
       </div>
     </section>
   )

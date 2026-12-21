@@ -1,0 +1,53 @@
+/*
+  Selectors keep the original element qualifiers (`header`, `nav`, `html body`)
+  on purpose: several rules here win or lose on specificity, and changing a
+  selector's shape changes which one applies.
+*/
+
+.header{position:sticky; top:0; z-index:50; background:var(--canvas); border-bottom:2px solid var(--slate-deep); overflow:visible;}
+.navRow{display:flex; align-items:center; justify-content:space-between; padding:16px 32px; max-width:1180px; margin:0 auto; gap:24px; flex-wrap:wrap;}
+.brand{display:flex; align-items:center; gap:12px; text-decoration:none;}
+.brand img{width:42px; height:42px; border-radius:50%;}
+nav.links{display:flex; gap:26px; list-style:none; margin:0; padding:0;}
+nav.links a{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:15px; letter-spacing:0.03em; text-transform:uppercase; text-decoration:none; color:var(--ink-soft); padding-bottom:4px; border-bottom:2px solid transparent;}
+nav.links a:hover, nav.links a.active{color:var(--slate-deep); border-color:var(--tan);}
+.navCta{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:14px; letter-spacing:0.03em; text-transform:uppercase; background:var(--slate-deep); color:var(--canvas); text-decoration:none; padding:11px 22px;}
+.navCta:hover{background:var(--tan);}
+
+/* Top social bar */
+.topbar{background:var(--slate-deep);}
+.topbarInner{max-width:1180px; margin:0 auto; padding:6px 32px; display:flex; justify-content:space-between; align-items:center; gap:16px;}
+.topbarLabel{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:12.5px; letter-spacing:0.12em; text-transform:uppercase; color:#C6D6E4;}
+.topbarSocial{display:flex; gap:4px;}
+.topbarSocial a{width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#F4F1E6; text-decoration:none; transition:background .15s ease,color .15s ease;}
+.topbarSocial a:hover{background:rgba(244,241,230,0.16); color:var(--tan);}
+html body .topbarSocial a:hover{color:#fff;}
+.topbarSocial a:focus-visible{outline:2px solid #F4F1E6; outline-offset:1px;}
+.topbarSocial svg{width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
+@media (max-width:600px){ .topbarInner{padding:6px 20px;} .topbarLabel{font-size:11.5px;} }
+
+/* Logo overlapping header and hero. --topbar-h is set by Header.tsx. */
+header .navRow{min-height:72px;}
+header .brand{position:absolute; left:32px; top:calc(var(--topbar-h, 44px) + 6px); z-index:60; display:block; line-height:0;}
+header .brand img{width:164px; height:164px; max-width:none; border-radius:50%; border:4px solid var(--canvas); background:var(--canvas); box-shadow:0 4px 14px rgba(11,31,63,0.4); transition:width .2s ease, height .2s ease, border-width .2s ease;}
+header.scrolled .brand img{width:54px; height:54px; border-width:2px; box-shadow:none;}
+header nav.links, header .navToggle{margin-left:auto;}
+
+/* Shooting dropdown */
+header .dd{position:relative; display:inline-block;}
+header .ddMenu{display:none; position:absolute; top:100%; left:-8px; min-width:200px; background:var(--slate-deep); padding:8px 0; border-top:3px solid var(--tan); box-shadow:0 10px 24px rgba(11,31,63,0.35); z-index:90;}
+header .dd:hover .ddMenu, header .dd:focus-within .ddMenu{display:block;}
+html body header .ddMenu a{display:block; padding:10px 20px; color:#F4F1E6; white-space:nowrap; border:0; margin:0;}
+html body header .ddMenu a:hover{background:rgba(244,241,230,0.12); color:#fff;}
+@media (max-width:900px){ header .dd{display:block;} header .ddMenu{position:static; display:block; box-shadow:none; border-top:0; background:transparent; padding:0 0 0 14px; min-width:0;} }
+@media (min-width:1244px){ header .brand{left:calc((100vw - 1180px) / 2 + 32px);} }
+@media (max-width:900px){ header .brand{left:20px;} header .brand img{width:120px; height:120px;} header.scrolled .brand img{width:48px; height:48px;} }
+
+/* Mobile menu */
+.navToggle{display:none; background:none; border:2px solid var(--slate-deep); padding:8px 12px; font-size:13px; color:var(--slate-deep); cursor:pointer; font-family:'Barlow Condensed',sans-serif; text-transform:uppercase; font-weight:700;}
+@media (max-width:900px){
+  .navToggle{display:block;} .navCta{display:none;}
+  nav.links{display:none; flex-direction:column; gap:0; width:100%; order:3; padding-top:14px; margin-top:10px; border-top:1px solid var(--hairline);}
+  nav.links.open{display:flex;}
+  nav.links a{padding:12px 0; border-bottom:1px solid var(--hairline);}
+}
