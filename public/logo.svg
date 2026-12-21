@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Serena Shoots placeholder logo">
-  <!-- Placeholder only. Replace with the real badge logo (see README: Assets). -->
-  <circle cx="100" cy="100" r="98" fill="#0B1F3F"/>
-  <circle cx="100" cy="100" r="84" fill="none" stroke="#F1EEE3" stroke-width="3"/>
-  <text x="100" y="122" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="64" fill="#F1EEE3">SS</text>
-</svg>

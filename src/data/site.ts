@@ -5,7 +5,7 @@
  */
 
 /** Path of the logo in /public. Swap the file, or change this, to update it everywhere. */
-export const LOGO_SRC = '/logo.svg'
+export const LOGO_SRC = '/logo.png'
 
 export const SITE_NAME = 'Serena Shoots'
 export const PERSON_NAME = 'Serena Juchnowski'
