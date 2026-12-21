@@ -14,6 +14,13 @@ Done:
 - Global stylesheet, ported with the original class names
 - Shared layout: header (sticky, logo that shrinks on scroll, Shooting dropdown, mobile menu) and footer
 - Home hero, and the page banner on Shooting and High Power
+- Netlify configuration (`netlify.toml`): build, SPA rewrite, security and cache headers. Not yet connected to a Netlify site or deployed.
+- Strict TypeScript, lint with warnings as errors, Vitest + React Testing Library with routing and menu tests
+
+Not yet in place:
+
+- Error boundaries (none exist yet)
+- When the social feed, newsletter form or any third-party embed becomes real, its origin must be added to the Content-Security-Policy
 
 Still to port (each page lists these on screen until they are done):
 
@@ -31,7 +38,7 @@ When a page is complete, remove its `PortingNotice`. When all are complete, dele
 ## Open decisions
 
 - **Colour palette.** The prototype has a floating colour picker for previewing options. It was not ported. The variants remain in `site.css` (`html:root[data-bg="..."]` and `[data-palette="..."]`); the default is cream with navy and red. Once a palette is chosen, make it the `:root` default and delete the variants and the `.pal` rules.
-- **Hosting.** Not chosen. The app uses `BrowserRouter`, so the host must serve `index.html` for unknown paths. Netlify, Vercel and Cloudflare Pages support this; GitHub Pages needs a workaround or `HashRouter`.
+- **CSS Modules.** Requested, not started. All styles are in the global `site.css`, and many rules reach across components (`.on-dark .service`, `.hero .photo-slot`, `header .brand`), so moving to modules is a real refactor that must keep the design pixel-identical. Proposed split: tokens and element rules stay global; each component gets a co-located `*.module.css`. Note that CSS Modules scope class names and do not protect against XSS; that is covered by the Content-Security-Policy in `netlify.toml` and the security rules in `CLAUDE.md`.
 - **Top-bar social icons.** All four link to `#`, as in the prototype.
 - **Newsletter form and social feed.** Both are static mock-ups with nothing behind them.
 
