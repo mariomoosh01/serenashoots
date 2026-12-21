@@ -24,7 +24,6 @@ The site was rebuilt in React from a static HTML prototype of three pages (`inde
 ## Needs a decision or input from the owner
 
 - **Spanish copy is a draft.** It was written during the build and has not been reviewed by a native speaker or by Serena. Her bio, services and journal excerpt are in her voice, so she should approve them.
-- **Logo.** `public/logo.svg` is a placeholder. Add the real badge to `public/`, then update `LOGO_SRC` in `src/data/site.ts` and the favicon link in `index.html`.
 - **Photos.** Every photo is a placeholder (`PhotoSlot`).
 - **Top-bar social icons** all link to `#`, as in the prototype.
 - **Two portfolio articles** (American Handgunner, Deer & Deer Hunting) have no public link, so they are shown as outlet and title only, without a screenshot. Give them a URL to turn them into full cards.
