@@ -4,6 +4,11 @@
  * they were published in).
  */
 
+import browningScreen from './screens/browning.jpg'
+import daisyScreen from './screens/daisy.jpg'
+import mantisScreen from './screens/mantis.jpg'
+import sightronScreen from './screens/sightron.jpg'
+
 export const CREDENTIALS = [
   { id: 'rifleman', num: '2019' },
   { id: 'presidents', num: '3×' },
@@ -18,37 +23,74 @@ export const SPONSORS = ['Sightron Optics', 'Sierra Bullets', 'Krieger Barrels']
 
 export const SERVICES = ['writing', 'testing', 'photography', 'consulting'] as const
 
-/** `href: '#'` marks pieces the original has no link for yet. */
-export const PUBLISHED_WORK = [
+
+/** Size of every file in `screens/`, so the browser can reserve the space before the image loads. */
+export const SCREEN_SIZE = { width: 1264, height: 764 } as const
+
+/** An article with a public page: shown with a screenshot, summary and link. */
+export type LinkedWork = {
+  id: 'sightron' | 'browning' | 'daisy' | 'mantis'
+  outlet: string
+  /** Host shown in the screenshot's browser bar. */
+  site: string
+  title: string
+  href: string
+  /** ISO publication date. */
+  date: string
+  /** Screenshot of the top of the article page, captured 2026-12-21. */
+  screen: string
+}
+
+/**
+ * Published articles, newest first. The first one is the featured card.
+ * To add one: save a 1264x764 screenshot in `screens/`, add an entry here,
+ * add its id to `LinkedWork`, and add its summary to both locale files.
+ */
+export const PUBLISHED_WORK: readonly LinkedWork[] = [
   {
+    id: 'sightron',
     outlet: 'Shoot On',
+    site: 'shoot-on.com',
     title: 'Field Test: Sightron S-TAC 1–4.5×24 SR1',
     href: 'https://shoot-on.com/field-test-sightron-s-tac-1-4-5x24-sr1/',
+    date: '2023-06-30',
+    screen: sightronScreen,
   },
   {
+    id: 'browning',
     outlet: 'Shoot On',
+    site: 'shoot-on.com',
     title: 'Tested: Browning 1911-22 Black Label Compact',
     href: 'https://shoot-on.com/tested-browning-1911-22-black-label-compact/',
+    date: '2023-05-22',
+    screen: browningScreen,
   },
   {
+    id: 'daisy',
     outlet: 'Shoot On',
+    site: 'shoot-on.com',
     title: 'The Daisy Model 25 — 108 Years and Counting',
     href: 'https://shoot-on.com/the-daisy-model-25-108-years-and-counting/',
+    date: '2022-10-19',
+    screen: daisyScreen,
   },
   {
+    id: 'mantis',
     outlet: 'Shoot On',
+    site: 'shoot-on.com',
     title: 'Field Test: Mantis Blackbeard Auto-Resetting Training System',
     href: 'https://shoot-on.com/field-test-mantis-blackbeard-auto-resetting-training-system/',
+    date: '2022-06-16',
+    screen: mantisScreen,
   },
-  {
-    outlet: 'American Handgunner',
-    title: 'Student Handgunner: A Rifle Competitor Takes On…Handguns',
-    href: '#',
-  },
+]
+
+/** Articles with no public link yet: shown as title and outlet only. Move one to PUBLISHED_WORK once it has a URL. */
+export const UNLINKED_WORK = [
+  { outlet: 'American Handgunner', title: 'Student Handgunner: A Rifle Competitor Takes On…Handguns' },
   {
     outlet: 'Deer & Deer Hunting',
     title: 'It’s Different for Girls: Hunting’s Benefits Extend Far Beyond the Harvest',
-    href: '#',
   },
 ] as const
 

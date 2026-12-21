@@ -27,7 +27,9 @@ The site was rebuilt in React from a static HTML prototype of three pages (`inde
 - **Logo.** `public/logo.svg` is a placeholder. Add the real badge to `public/`, then update `LOGO_SRC` in `src/data/site.ts` and the favicon link in `index.html`.
 - **Photos.** Every photo is a placeholder (`PhotoSlot`).
 - **Top-bar social icons** all link to `#`, as in the prototype.
-- **Two portfolio articles** (American Handgunner, Deer & Deer Hunting) link to `#`, as in the prototype.
+- **Two portfolio articles** (American Handgunner, Deer & Deer Hunting) have no public link, so they are shown as outlet and title only, without a screenshot. Give them a URL to turn them into full cards.
+- **Portfolio screenshots** are still images captured on 2026-12-21 and stored in `src/features/home/screens/` (1264x764 JPEG). They do not update by themselves; recapture one if the publication redesigns its page. They show Shoot On's page design and logo, so confirm the outlet is happy for them to be used.
+- **Portfolio summaries** are the opening sentence of each article's own summary on the publication's site, not the full summary. The Spanish versions are draft translations.
 - **Newsletter form and social feed** are static mock-ups with nothing behind them. When either becomes real, add its origin to the Content-Security-Policy in `netlify.toml`.
 - **Language switcher placement** (top bar, right of the social icons) is new UI that the original design does not have.
 - **Copyright year** is computed from the current date; the prototype hard-codes 2026.
@@ -41,6 +43,7 @@ Visual bugs in the prototype that the owner approved fixing. Each is marked with
 - **Mobile menu sub-links:** the Shooting sub-links were cream on the light menu; they now use the same colours as the other menu links.
 - **Logo over the mobile menu:** the large logo covered the first menu item; it now shrinks to its small size while the menu is open.
 - **"Read" label on phones:** the label stretched across the row, so its red underline did too; it is now as wide as the word.
+- **Published Portfolio showcase:** at the owner's request the plain list of article links was replaced by a featured card plus a grid. Each card shows a screenshot of the article page in a browser frame, the publication date, a summary and a "Read more" link; the whole card is clickable.
 - **No dark scheme, one palette:** the owner chose the default cream and tan palette, light only. The prototype's dark scheme (which made headings near-black on a dark background) and its alternative palette and background options were removed from `tokens.css`.
 - **Hero role separator:** the prototype's CSS (`content:" \\2022 "`) would show the literal text `\2022`; the port shows a bullet with a space on each side.
 

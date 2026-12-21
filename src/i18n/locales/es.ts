@@ -110,8 +110,16 @@ const es: Translation = {
       tag: 'Trabajos seleccionados',
       title: 'Portafolio publicado',
       sub: 'Una muestra de pruebas de campo, reseñas de producto y reportajes escritos para medios del sector del tiro y la caza.',
-      read: 'Leer',
+      readMore: 'Leer más',
+      readMoreAbout: 'Leer más: {{title}}',
       alsoIn: 'También publicada en',
+      summaries: {
+        sightron: '¿Buscas una mira para competir en High Power Service Rifle?',
+        browning:
+          'La versión de percusión anular de la famosa 1911 de Browning dio resultados dispares en nuestras pruebas de campo',
+        daisy: 'La mayoría de los cazadores y tiradores de hoy empezaron con una Daisy Red Ryder.',
+        mantis: 'Dueños de AR-15, atención… ¡el entrenamiento en seco por fin se vuelve real!',
+      },
     },
     photography: {
       tag: 'Detrás de la cámara',

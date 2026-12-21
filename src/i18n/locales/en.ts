@@ -103,8 +103,16 @@ const en = {
       tag: 'Selected work',
       title: 'Published Portfolio',
       sub: 'A sample of field tests, product reviews, and features written for outlets across the shooting and hunting industry.',
-      read: 'Read',
+      readMore: 'Read more',
+      readMoreAbout: 'Read more: {{title}}',
       alsoIn: 'Also published in',
+      // The opening sentence of each article's own summary on the publication's site.
+      summaries: {
+        sightron: 'Considering an optic for High Power Service Rifle competition?',
+        browning: 'Browning’s rimfire version of the famed 1911 delivered mixed results in our field trials',
+        daisy: 'Most hunters and shooters today started out with a Daisy Red Ryder.',
+        mantis: 'AR-15 owners listen up…dry fire training finally gets real!',
+      },
     },
     photography: {
       tag: 'Behind the lens',
