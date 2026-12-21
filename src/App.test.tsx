@@ -12,10 +12,18 @@ function renderAt(path: string) {
   )
 }
 
+const primaryNav = () => screen.getByRole('navigation', { name: /Primary|Principal/ })
+
 describe('routing', () => {
   it('shows the home page at /', () => {
     renderAt('/')
     expect(screen.getByRole('heading', { level: 1, name: 'Serena Juchnowski' })).toBeInTheDocument()
+  })
+
+  it('shows the Shooting page at /shooting', () => {
+    renderAt('/shooting')
+    expect(screen.getByRole('heading', { level: 1, name: 'Shooting' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'Disciplines' })).toBeInTheDocument()
   })
 
   it('shows the High Power page at /shooting/high-power', () => {
@@ -31,9 +39,45 @@ describe('routing', () => {
   it('navigates from the primary nav to the Shooting page', async () => {
     const user = userEvent.setup()
     renderAt('/')
-    const nav = screen.getByRole('navigation', { name: 'Primary' })
-    await user.click(within(nav).getByRole('link', { name: 'Shooting' }))
+    await user.click(within(primaryNav()).getByRole('link', { name: 'Shooting' }))
     expect(screen.getByRole('heading', { level: 1, name: 'Shooting' })).toBeInTheDocument()
+  })
+})
+
+describe('home page', () => {
+  it('renders every section of the original, in order', () => {
+    renderAt('/')
+    const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
+    expect(headings).toEqual([
+      'Latest from the Feed',
+      'About Serena',
+      'Services',
+      'Published Portfolio',
+      'Photography Showcase',
+      'Journal',
+      'Latest from Shooting Insider',
+      'Follow Serena Shoots',
+      'Join My Newsletter',
+    ])
+  })
+
+  it('formats dates the way the original shows them', () => {
+    renderAt('/')
+    expect(screen.getByText('March 24, 2022 · 3 min read')).toBeInTheDocument()
+    expect(screen.getByText('Mar 2022')).toBeInTheDocument()
+    expect(screen.getByText('Oct 19, 2023')).toBeInTheDocument()
+  })
+
+  it('has no Shooting link in the footer on the home page, as in the original', () => {
+    renderAt('/')
+    const footer = screen.getByRole('contentinfo')
+    expect(within(footer).queryByRole('link', { name: 'Shooting' })).not.toBeInTheDocument()
+  })
+
+  it('has a Shooting link in the footer on sub pages', () => {
+    renderAt('/shooting')
+    const footer = screen.getByRole('contentinfo')
+    expect(within(footer).getByRole('link', { name: 'Shooting' })).toBeInTheDocument()
   })
 })
 
@@ -47,5 +91,44 @@ describe('header', () => {
     expect(toggle).toHaveAttribute('aria-expanded', 'true')
     await user.click(toggle)
     expect(toggle).toHaveAttribute('aria-expanded', 'false')
+  })
+})
+
+describe('languages', () => {
+  it('shows Spanish under /es', () => {
+    renderAt('/es')
+    expect(screen.getByRole('heading', { level: 2, name: 'Servicios' })).toBeInTheDocument()
+    expect(within(primaryNav()).getByRole('link', { name: 'Inicio' })).toBeInTheDocument()
+    expect(document.documentElement).toHaveAttribute('lang', 'es')
+  })
+
+  it('formats dates in Spanish under /es', () => {
+    renderAt('/es')
+    expect(screen.getByText(/24 de marzo de 2022 · 3 min de lectura/)).toBeInTheDocument()
+  })
+
+  it('keeps Spanish visitors in Spanish when they follow a link', async () => {
+    const user = userEvent.setup()
+    renderAt('/es')
+    const link = within(primaryNav()).getByRole('link', { name: 'Tiro' })
+    expect(link).toHaveAttribute('href', '/es/shooting')
+    await user.click(link)
+    expect(screen.getByRole('heading', { level: 1, name: 'Tiro' })).toBeInTheDocument()
+  })
+
+  it('switches the current page to Spanish and back', async () => {
+    const user = userEvent.setup()
+    renderAt('/shooting/high-power')
+    expect(document.documentElement).toHaveAttribute('lang', 'en')
+    await user.click(screen.getByRole('link', { name: 'Español' }))
+    expect(screen.getByText('Mi historia')).toBeInTheDocument()
+    expect(document.documentElement).toHaveAttribute('lang', 'es')
+    await user.click(screen.getByRole('link', { name: 'English' }))
+    expect(screen.getByText('My story')).toBeInTheDocument()
+  })
+
+  it('shows the Spanish not-found page for an unknown /es path', () => {
+    renderAt('/es/no-existe')
+    expect(screen.getByRole('heading', { level: 1, name: 'Página no encontrada' })).toBeInTheDocument()
   })
 })

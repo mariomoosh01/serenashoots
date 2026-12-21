@@ -1,19 +1,18 @@
 /**
- * Site-wide content and links shared by the header and footer.
- * Page-specific content belongs next to the page that uses it.
+ * Site-wide facts shared by the header, footer and pages: routes, links and
+ * names that are the same in every language. Translatable text lives in
+ * `src/i18n/locales/`.
  */
 
 /** Path of the logo in /public. Swap the file, or change this, to update it everywhere. */
 export const LOGO_SRC = '/logo.svg'
-export const LOGO_ALT = 'Serena Shoots badge logo'
 
 export const SITE_NAME = 'Serena Shoots'
-export const SITE_TAGLINE =
-  'Serena Juchnowski \u2014 outdoor writer, competitive shooter, and photographer.'
-
+export const PERSON_NAME = 'Serena Juchnowski'
 export const CONTACT_EMAIL = 'serenajuchnowski@gmail.com'
+export const INSTAGRAM_HANDLE = '@serena_shoots'
 
-/** Routes. Use these instead of hard-coded strings. */
+/** App routes, without a language prefix. Link to them with `<LocaleLink>`. */
 export const ROUTES = {
   home: '/',
   shooting: '/shooting',
@@ -26,26 +25,15 @@ export const SOCIAL = {
   linkedin: 'https://www.linkedin.com/in/serena-juchnowski-8b9066165',
 } as const
 
-export type NavLink = { label: string; to: string }
+export const LEGAL = {
+  privacy: 'https://serenashoots.com/privacy-policy/',
+  terms: 'https://serenashoots.com/terms-conditions/',
+} as const
 
-/** Disciplines shown in the Shooting dropdown. */
-export const SHOOTING_MENU: NavLink[] = [
-  { label: 'High Power', to: ROUTES.highPower },
-  { label: 'Silhouette', to: `${ROUTES.shooting}#silhouette` },
-  { label: 'Bullseye Pistol', to: `${ROUTES.shooting}#bullseye-pistol` },
-  { label: 'Hunting', to: `${ROUTES.shooting}#hunting` },
-]
-
-export const FOOTER_SITE_LINKS: NavLink[] = [
-  { label: 'Home', to: ROUTES.home },
-  { label: 'About', to: '/#about' },
-  { label: 'Shooting', to: ROUTES.shooting },
-  { label: 'Photography', to: '/#photography' },
-  { label: 'Portfolio', to: '/#work' },
-  { label: 'Journal', to: '/#journal' },
-]
-
-export const LEGAL_LINKS = [
-  { label: 'Privacy Policy', href: 'https://serenashoots.com/privacy-policy/' },
-  { label: 'Terms', href: 'https://serenashoots.com/terms-conditions/' },
-]
+/** The four shooting disciplines, in menu order. `id` is also the anchor on the Shooting page. */
+export const DISCIPLINES = [
+  { key: 'highPower', id: 'high-power', to: ROUTES.highPower },
+  { key: 'silhouette', id: 'silhouette', to: `${ROUTES.shooting}#silhouette` },
+  { key: 'bullseyePistol', id: 'bullseye-pistol', to: `${ROUTES.shooting}#bullseye-pistol` },
+  { key: 'hunting', id: 'hunting', to: `${ROUTES.shooting}#hunting` },
+] as const

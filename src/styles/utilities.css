@@ -34,3 +34,6 @@ html body .btn-outline:hover{color:#fff;}
 .on-dark .display{color:#F4F1E6;}
 .on-dark .section-head .sub{color:#C6CDD3;}
 html body .on-dark .tag{color:var(--tag-on-dark);}
+
+/* Small print under a section */
+.note{margin-top:22px; font-size:13px; color:var(--ink-soft);}

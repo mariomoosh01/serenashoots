@@ -1,5 +1,5 @@
 import { Fragment } from 'react'
-import { Link } from 'react-router-dom'
+import LocaleLink from '../i18n/LocaleLink'
 import styles from './PageHero.module.css'
 
 type Crumb = { label: string; to?: string }
@@ -21,7 +21,7 @@ export default function PageHero({ crumbs, tag, title, lede }: PageHeroProps) {
           {crumbs.map((crumb, i) => (
             <Fragment key={crumb.label}>
               {i > 0 && <span>/</span>}
-              {crumb.to ? <Link to={crumb.to}>{crumb.label}</Link> : crumb.label}
+              {crumb.to ? <LocaleLink to={crumb.to}>{crumb.label}</LocaleLink> : crumb.label}
             </Fragment>
           ))}
         </div>

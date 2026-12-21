@@ -1,0 +1,16 @@
+.newsletter{background:var(--moss); color:#F4F1E6;}
+.newsletter .inner{display:grid; grid-template-columns:1fr 1.1fr; gap:0; align-items:stretch;}
+.newsletterCopy{padding:70px 48px; display:flex; flex-direction:column; justify-content:center;}
+.newsletter h2{font-size:clamp(28px,3.2vw,38px); margin:0 0 14px; color:#F4F1E6;}
+.newsletter p{color:#D8E3EC; margin:0 0 26px; font-size:15.5px;}
+.subForm{display:flex; gap:12px; flex-wrap:wrap;}
+.subForm input{font-family:'Inter',sans-serif; font-size:15px; padding:13px 16px; border:2px solid rgba(244,241,230,0.4); background:rgba(0,0,0,0.15); color:#F4F1E6; min-width:220px;}
+.subForm input::placeholder{color:#A9BACD;}
+.newsletterPhotos{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding:24px;}
+.newsletterPhotos .photo{aspect-ratio:3/4; border:2px solid rgba(244,241,230,0.3);}
+@media (max-width:900px){
+  .newsletter .inner{grid-template-columns:1fr;}
+}
+@media (max-width:880px){
+  .newsletterCopy{padding:56px 32px;}
+}

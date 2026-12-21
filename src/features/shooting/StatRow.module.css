@@ -1,0 +1,9 @@
+.statRow{display:grid; grid-template-columns:repeat(3,1fr);}
+.stat{padding:0 24px; border-left:2px solid var(--hairline);}
+.stat:first-child{border-left:none; padding-left:0;}
+.stat .num{font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:44px; line-height:1; color:var(--slate-deep);}
+.stat p{margin:8px 0 0; color:var(--ink-soft); font-size:15px;}
+@media (max-width:900px){
+  .statRow{grid-template-columns:1fr; row-gap:24px;}
+  .stat{border-left:none; padding-left:0;}
+}

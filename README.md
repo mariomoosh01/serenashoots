@@ -2,13 +2,14 @@
 
 The website of Serena Juchnowski: outdoor writer, competitive shooter, and photographer.
 
-It presents her competition record, published work, photography, journal, and services, with dedicated pages for each shooting discipline.
+It presents her competition record, published work, photography, journal, and services, with dedicated pages for each shooting discipline. The site is available in English and Spanish.
 
 ## Tech stack
 
 - [React 19](https://react.dev) and TypeScript
 - [Vite](https://vite.dev) for development and builds
 - [React Router](https://reactrouter.com) for client-side routing
+- [i18next](https://www.i18next.com) with react-i18next for English and Spanish
 - [Vitest](https://vitest.dev) and [React Testing Library](https://testing-library.com/react) for tests
 - [oxlint](https://oxc.rs/docs/guide/usage/linter) for linting
 - [Netlify](https://www.netlify.com) for hosting
@@ -58,11 +59,16 @@ netlify.toml            Netlify build, redirects and security headers
 public/                 Static files served from the site root
 src/
   main.tsx              Application entry point
-  App.tsx               Route definitions
-  components/           Shared UI: layout, header, footer, page banner (each with its CSS Module)
-  data/site.ts          Routes, navigation, social and footer links
-  lib/                  Small shared helpers
-  pages/                One component per route
+  App.tsx               Route definitions, one set per language
+  components/           UI shared across features: layout, header, footer, page banner, grids
+  data/site.ts          Routes, links and names shared across the site
+  features/
+    home/               Landing page: one component per section, plus its data
+    shooting/           Shooting and High Power pages
+    not-found/          404 page
+  i18n/                 Language setup, hooks, locale-aware links
+    locales/            Translations: en.ts (source of truth) and es.ts
+  lib/                  Small shared helpers (class names, date formatting)
   styles/               Global CSS: design tokens, element defaults, shared utility classes
   test/setup.ts         Test environment setup
 docs/                   Project notes for contributors
@@ -70,13 +76,24 @@ docs/                   Project notes for contributors
 
 ## Routes
 
-| Path | Page |
-| --- | --- |
-| `/` | Home |
-| `/shooting` | Shooting overview |
-| `/shooting/high-power` | High Power |
+| English | Spanish | Page |
+| --- | --- | --- |
+| `/` | `/es` | Home |
+| `/shooting` | `/es/shooting` | Shooting overview |
+| `/shooting/high-power` | `/es/shooting/high-power` | High Power |
 
-Home page sections are addressable by hash, for example `/#about`, `/#work`, and `/#journal`.
+Home page sections are addressable by hash, for example `/#about`, `/#work`, and `/es/#journal`.
+
+## Languages
+
+English is the default and is served without a prefix; Spanish is served under `/es`. The language switcher in the top bar opens the current page in the other language, and every internal link keeps the visitor in the language they are reading.
+
+- Translations live in `src/i18n/locales/`. `en.ts` is the source of truth and `es.ts` must match its shape exactly; a missing or extra key fails the type-check, and a test compares the two.
+- Components read text with the `useT()` hook and link with `<LocaleLink>`.
+- Dates are formatted per language with `Intl.DateTimeFormat`.
+- Names of people, brands and publications, official award and discipline names, and the titles of published articles are intentionally not translated.
+
+To add a language: add its code to `LOCALES` in `src/i18n/locales.ts`, create `src/i18n/locales/<code>.ts`, and register it in `src/i18n/i18n.ts`. Routes and the switcher pick it up automatically.
 
 ## Design
 
