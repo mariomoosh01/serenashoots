@@ -81,6 +81,44 @@ describe('home page', () => {
   })
 })
 
+describe('published portfolio', () => {
+  it('links each published article from a Read more link named after it', () => {
+    renderAt('/')
+    const link = screen.getByRole('link', { name: 'Read more: Field Test: Sightron S-TAC 1–4.5×24 SR1' })
+    expect(link).toHaveAttribute('href', 'https://shoot-on.com/field-test-sightron-s-tac-1-4-5x24-sr1/')
+    expect(screen.getAllByRole('link', { name: /^Read more: / })).toHaveLength(4)
+  })
+
+  it('shows the publication date and summary with each article', () => {
+    renderAt('/')
+    const card = screen.getByRole('heading', { name: 'The Daisy Model 25 — 108 Years and Counting' }).closest('article')
+    expect(card).not.toBeNull()
+    const inCard = within(card as HTMLElement)
+    expect(inCard.getByText('Oct 19, 2022')).toBeInTheDocument()
+    expect(inCard.getByText('Most hunters and shooters today started out with a Daisy Red Ryder.')).toBeInTheDocument()
+  })
+
+  it('makes the newest article the featured one', () => {
+    renderAt('/')
+    expect(screen.getByRole('heading', { level: 3, name: 'Field Test: Sightron S-TAC 1–4.5×24 SR1' })).toBeInTheDocument()
+  })
+
+  it('shows articles without a public link as plain text', () => {
+    renderAt('/')
+    const title = screen.getByRole('heading', { name: 'Student Handgunner: A Rifle Competitor Takes On…Handguns' })
+    expect(title.closest('a')).toBeNull()
+    expect(within(title.closest('li') as HTMLElement).queryByRole('link')).not.toBeInTheDocument()
+  })
+
+  it('translates the summary and link text in Spanish, but not the article title', () => {
+    renderAt('/es')
+    expect(screen.getByText('¿Buscas una mira para competir en High Power Service Rifle?')).toBeInTheDocument()
+    expect(
+      screen.getByRole('link', { name: 'Leer más: Field Test: Sightron S-TAC 1–4.5×24 SR1' }),
+    ).toBeInTheDocument()
+  })
+})
+
 describe('header', () => {
   it('opens and closes the mobile menu', async () => {
     const user = userEvent.setup()

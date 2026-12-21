@@ -1,13 +1,16 @@
-.workList{list-style:none; margin:0; padding:0;}
-.workList li{display:grid; grid-template-columns:160px 1fr auto; gap:26px; align-items:baseline; padding:20px 0; border-bottom:1px solid var(--hairline);}
-.workList li:first-child{padding-top:0;}
-.workList .outlet{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:13.5px; letter-spacing:0.04em; text-transform:uppercase; color:var(--moss);}
-.workList h4{margin:0; font-size:17.5px; font-weight:600; font-family:'Inter',sans-serif;}
-.workList a{text-decoration:none;}
-.workList a:hover h4{color:var(--slate);}
-.workList .readLink{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:13px; letter-spacing:0.03em; text-transform:uppercase; text-decoration:none; color:var(--slate-deep); border-bottom:2px solid var(--tan); white-space:nowrap;}
-@media (max-width:700px){
-  .workList li{grid-template-columns:1fr; row-gap:6px;}
-  /* Fix: keep the label, and its underline, as wide as the word. */
-  .workList .readLink{justify-self:start;}
+/* Layout of the portfolio section. The cards themselves are in ArticleCard.module.css. */
+
+.grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:14px;}
+
+/* Articles without a public link: outlet and title only, in the style of the original list. */
+.unlinked{list-style:none; margin:14px 0 0; padding:0; display:grid; grid-template-columns:repeat(2,1fr); gap:14px;}
+.unlinked li{border:2px solid var(--hairline); padding:20px 22px;}
+.unlinked h4{margin:6px 0 0; font-size:17.5px; font-weight:600; font-family:'Inter',sans-serif; line-height:1.35;}
+.outlet{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:13.5px; letter-spacing:0.04em; text-transform:uppercase; color:var(--moss);}
+
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr;}
+}
+@media (max-width:600px){
+  .unlinked{grid-template-columns:1fr;}
 }

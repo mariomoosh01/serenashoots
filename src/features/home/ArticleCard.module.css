@@ -1,0 +1,55 @@
+/*
+  Not part of the original design: replaces the plain article list, at the
+  owner's request. It reuses the site's borders, type and colours.
+*/
+
+.card{position:relative; display:flex; flex-direction:column; background:var(--canvas); border:2px solid var(--slate-deep); transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;}
+.card:hover, .card:focus-within{transform:translateY(-4px); box-shadow:0 14px 28px rgba(11,31,63,0.18); border-color:var(--tan);}
+
+/* Screenshot in a browser frame */
+.shot{overflow:hidden; border-bottom:2px solid var(--slate-deep); background:var(--slate-deep);}
+.chrome{display:flex; align-items:center; gap:12px; height:30px; padding:0 12px; background:var(--slate-deep);}
+.dots{display:flex; gap:5px;}
+.dots i{width:8px; height:8px; border-radius:50%; background:rgba(244,241,230,0.35);}
+.site{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-family:'Inter',sans-serif; font-size:11px; letter-spacing:0.02em; color:rgba(244,241,230,0.7); background:rgba(244,241,230,0.1); border-radius:10px; padding:2px 12px;}
+.shot img{width:100%; height:auto; aspect-ratio:16/10; object-fit:cover; object-position:left top; transition:transform .5s ease;}
+.card:hover .shot img, .card:focus-within .shot img{transform:scale(1.04);}
+
+/* Text */
+.body{display:flex; flex-direction:column; flex:1; padding:22px 22px 24px;}
+.meta{display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline; margin:0 0 10px; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:13.5px; letter-spacing:0.04em; text-transform:uppercase; color:var(--ink-soft);}
+.outlet{color:var(--moss);}
+.title{margin:0 0 10px; font-family:'Inter',sans-serif; font-size:17.5px; font-weight:600; line-height:1.35; color:var(--ink);}
+.summary{margin:0 0 18px; color:var(--ink-soft); font-size:15px; line-height:1.6;}
+.readMore{margin-top:auto; align-self:flex-start; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:13px; letter-spacing:0.03em; text-transform:uppercase; text-decoration:none; color:var(--slate-deep); border-bottom:2px solid var(--tan); white-space:nowrap;}
+/* Stretch the link over the whole card so any click on the card opens the article. */
+.readMore::after{content:""; position:absolute; inset:0;}
+.readMore:focus-visible{outline:none;}
+.card:has(.readMore:focus-visible){outline:2px solid var(--focus); outline-offset:3px;}
+.arrow{display:inline-block; margin-left:6px; transition:transform .2s ease;}
+.card:hover .arrow, .card:focus-within .arrow{transform:translateX(4px);}
+
+/* Featured: screenshot beside the text, larger type */
+.featured{flex-direction:row; background:var(--panel);}
+.featured .shot{flex:1.35; border-bottom:0; border-right:2px solid var(--slate-deep); display:flex; flex-direction:column;}
+.featured .shot img{flex:1; aspect-ratio:auto; min-height:100%;}
+.featured .body{flex:1; justify-content:center; padding:40px 40px 42px;}
+.featured .title{font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:34px; text-transform:uppercase; line-height:1.02; color:var(--slate-deep); margin-bottom:14px;}
+.featured .summary{font-size:16.5px; margin-bottom:26px;}
+.featured .readMore{margin-top:0; font-size:15px;}
+
+@media (max-width:900px){
+  .featured{flex-direction:column;}
+  .featured .shot{display:block; border-right:0; border-bottom:2px solid var(--slate-deep);}
+  .featured .shot img{flex:none; aspect-ratio:16/10; min-height:0;}
+  .featured .body{padding:26px 22px 28px;}
+  .featured .title{font-size:28px;}
+}
+
+/* Tablets: the smaller cards run full width with the screenshot beside the text. */
+@media (min-width:601px) and (max-width:900px){
+  .card:not(.featured){flex-direction:row;}
+  .card:not(.featured) .shot{flex:0 0 44%; border-bottom:0; border-right:2px solid var(--slate-deep);}
+  .card:not(.featured) .body{justify-content:center;}
+  .card:not(.featured) .readMore{margin-top:0;}
+}
