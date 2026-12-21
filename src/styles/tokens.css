@@ -1,9 +1,12 @@
 /*
   Design tokens. Every colour used by components comes from here.
+  The site has one palette, cream and tan with navy and red, and no dark scheme.
   Loaded first; see main.tsx for the order of the global stylesheets.
 */
 
 :root{
+  /* Light only: keeps browser-drawn controls and scrollbars light for visitors whose system is set to dark. */
+  color-scheme:light;
   --canvas:#F1EEE3;
   --panel:#E7E2D0;
   --panel-2:#DED8C2;
@@ -19,34 +22,3 @@
   --accent-hover:#8E1F25;
   --tag-on-dark:#F0959A;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --canvas:#181B17; --panel:#20241E; --panel-2:#282C22;
-    --ink:#EDEAE0; --ink-soft:#B2B5A8; --slate:#7FB0DA; --slate-deep:#0A1420;
-    --moss:#3E76A8; --tan:#C6CACD; --hairline:#33372D;
-  }
-}
-:root[data-theme="dark"]{
-  --canvas:#181B17; --panel:#20241E; --panel-2:#282C22;
-  --ink:#EDEAE0; --ink-soft:#B2B5A8; --slate:#7FB0DA; --slate-deep:#0A1420;
-  --moss:#3E76A8; --tan:#C6CACD; --hairline:#33372D;
-}
-
-/*
-  Palette options under consideration (see docs/STATUS.md). Applied by setting
-  data-palette / data-bg on <html>. Once a palette is chosen, make it the :root
-  default above and delete this block.
-*/
-html:root[data-palette="navy-orange"]{--canvas:#F4F1E8; --panel:#E8E3D3; --ink:#1A2230; --slate:#17365F; --slate-deep:#0B1F3A; --moss:#2F6DA8; --tan:#E2681F; --hairline:#D8D2BE; --focus:#17365F;}
-html:root[data-palette="blue-brass"]{--canvas:#F7F5EE; --panel:#ECE8DA; --ink:#1F2630; --slate:#1E3A5C; --slate-deep:#0F2036; --moss:#2E5D82; --tan:#B8923A; --hairline:#DAD3BF; --focus:#1E3A5C;}
-html:root[data-palette="bright-blue"]{--canvas:#F4F7FA; --panel:#E3EBF3; --ink:#17222E; --slate:#1B4F8F; --slate-deep:#0C2D5A; --moss:#3A86C8; --tan:#8FB8DE; --hairline:#CBD8E5; --focus:#1B4F8F;}
-html:root[data-palette="flag"]{--ink:#17202C; --slate:#1B3A6B; --slate-deep:#0B1F3F; --moss:#2A5BA0; --tan:#B3272D; --focus:#1B3A6B;}
-html:root[data-palette="forest"]{--slate:#1E3A5C; --slate-deep:#0F2036; --moss:#2E5D82; --tan:#4F7A55; --focus:#1E3A5C; --accent-hover:#3C6142; --tag-on-dark:#A9CBAE;}
-html:root[data-bg="fog"]{--canvas:#F4F6F8; --panel:#E2E7EC; --panel-2:#D5DCE3; --hairline:#D3DAE1;}
-html:root[data-bg="stone"]{--canvas:#F3F3F0; --panel:#E0E0DB; --panel-2:#D3D3CD; --hairline:#D4D4CE;}
-html:root[data-bg="sage"]{--canvas:#F2F5EF; --panel:#DEE6DA; --panel-2:#D0DBCB; --hairline:#D0D9CB;}
-html:root[data-bg="bone"]{--canvas:#FAFAF8; --panel:#E8EAEC; --panel-2:#DADDE0; --hairline:#DADCDF;}
-html:root[data-bg="crisp"]{--canvas:#FFFFFF; --panel:#EEF2F7; --panel-2:#E1E8F0; --hairline:#DCE3EC;}
-html:root[data-bg="powder"]{--canvas:#FFFFFF; --panel:#E6EEF6; --panel-2:#D6E1EC; --hairline:#D6E1EC;}
-html:root[data-bg="ice"]{--canvas:#F2F7FB; --panel:#DCE8F2; --panel-2:#CBDCEA; --hairline:#CBDCEA;}
-html:root[data-bg="mist"]{--canvas:#EEF2F6; --panel:#D9E2EB; --panel-2:#C9D5E0; --hairline:#C9D5E0;}

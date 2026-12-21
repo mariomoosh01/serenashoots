@@ -13,7 +13,7 @@ It presents her competition record, published work, photography, journal, and se
 - [Vitest](https://vitest.dev) and [React Testing Library](https://testing-library.com/react) for tests
 - [oxlint](https://oxc.rs/docs/guide/usage/linter) for linting
 - [Netlify](https://www.netlify.com) for hosting
-- [CSS Modules](https://github.com/css-modules/css-modules) for component styles, with CSS custom properties for theming and a dark colour scheme
+- [CSS Modules](https://github.com/css-modules/css-modules) for component styles, with CSS custom properties for the colour palette
 
 ## Getting started
 
@@ -97,7 +97,7 @@ To add a language: add its code to `LOCALES` in `src/i18n/locales.ts`, create `s
 
 ## Design
 
-Colours are defined once as CSS custom properties in `src/styles/tokens.css` and used throughout. Each component keeps its own styles in a CSS Module beside it, so class names cannot clash between components. Typography is Barlow Condensed for headings and labels and Inter for body text, both loaded from Google Fonts.
+The palette is cream and tan with navy and red, defined once as CSS custom properties in `src/styles/tokens.css` and used throughout. The site is light only. Each component keeps its own styles in a CSS Module beside it, so class names cannot clash between components. Typography is Barlow Condensed for headings and labels and Inter for body text, both loaded from Google Fonts.
 
 ## Deployment
 

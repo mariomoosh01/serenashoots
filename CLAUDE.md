@@ -80,8 +80,9 @@ Setup, scripts and project structure are in @README.md. Unfinished work, open de
 - Component styles go in a CSS Module beside the component (`Header.tsx` + `Header.module.css`), with camelCase class names, joined with `cx()` from `src/lib/cx.ts`.
 - Global CSS is only `src/styles/`: `tokens.css` (custom properties), `base.css` (element defaults), `utilities.css` (shared classes: `wrap`, `display`, `tag`, `btn*`, `section-head`, `band-*`, `on-dark`). Use those by plain name; to adjust one inside a module write `.parent :global(.tag)`.
 - A component is sized by its parent: accept a `className` prop (as `PhotoSlot` does) rather than reaching into another component's classes.
-- Colours come from the tokens. Do not add hex values for anything they cover; they are what makes the dark scheme work.
-- Specificity is load-bearing. Several original rules win only because of their selector shape (`html body header .ddMenu a`), so keep a rule's selector shape when moving it, and prove a refactor with before/after screenshots that are pixel-identical at 1280, 760 and 390px in light and dark.
+- Colours come from the tokens in `tokens.css`. Do not add hex values for anything they cover.
+- The palette is settled: cream and tan with navy and red, light only. There is no dark scheme and no alternative palettes; do not add either.
+- Specificity is load-bearing. Several original rules win only because of their selector shape (`html body header .ddMenu a`), so keep a rule's selector shape when moving it, and prove a refactor with before/after screenshots that are pixel-identical at 1280, 760 and 390px.
 - Where the original sets a style inline (`style="margin-bottom:24px"`), keep it inline as a `style` object. Moving it to a class would let another rule override it.
 - Judge layout with the real fonts loaded. With fallback fonts the condensed headings are much wider and grids overflow that are fine in production.
 - `base.css` gives every `<section>` 92px vertical padding; use a `<div>` for full-bleed strips that should not have it.
