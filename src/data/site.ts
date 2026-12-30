@@ -11,6 +11,16 @@ export const SITE_NAME = 'Serena Shoots'
 export const PERSON_NAME = 'Serena Juchnowski'
 export const CONTACT_EMAIL = 'serenajuchnowski@gmail.com'
 export const INSTAGRAM_HANDLE = '@serena_shoots'
+export const FACEBOOK_HANDLE = '@serenajshoots'
+
+/**
+ * Paths served by the backend (the serenashoots-api repository). They are same-origin:
+ * Netlify proxies `/api/*` in production and Vite does in development.
+ */
+export const API = {
+  feed: '/api/feed',
+  feedMedia: '/api/feed/media/',
+} as const
 
 /** App routes, without a language prefix. Link to them with `<LocaleLink>`. */
 export const ROUTES = {

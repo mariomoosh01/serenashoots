@@ -13,7 +13,7 @@ The site was rebuilt in React from a static HTML prototype of three pages (`inde
 - English and Spanish (`/` and `/es`), with a language switcher, per-language page titles, `<html lang>` and date formats.
 - Error boundary around page content.
 - Netlify configuration (`netlify.toml`). Not yet connected to a Netlify site or deployed.
-- Strict TypeScript, lint with warnings as errors, 25 tests (routing, section order, dates, footer, mobile menu, both languages, translation completeness).
+- Strict TypeScript, lint with warnings as errors, 53 tests (routing, section order, dates, footer, mobile menu, both languages, translation completeness, social feed).
 
 ## How the port was verified, and its limit
 
@@ -24,12 +24,18 @@ The site was rebuilt in React from a static HTML prototype of three pages (`inde
 ## Needs a decision or input from the owner
 
 - **Spanish copy is a draft.** It was written during the build and has not been reviewed by a native speaker or by Serena. Her bio, services and journal excerpt are in her voice, so she should approve them.
-- **Photos.** Every photo is a placeholder (`PhotoSlot`).
+- **Photos.** Every photo is a placeholder (`PhotoSlot`) except the home hero, which is trying `src/features/home/hero.jpg` ("600 brass", 1920x1080, 600 KB). On trial, not final: on desktop the name runs across the shooter's cap. The crop is set by `object-position` in `Hero.module.css`.
 - **Top-bar social icons** all link to `#`, as in the prototype.
 - **Two portfolio articles** (American Handgunner, Deer & Deer Hunting) have no public link, so they are shown as outlet and title only, without a screenshot. Give them a URL to turn them into full cards.
 - **Portfolio screenshots** are still images captured on 2026-12-21 and stored in `src/features/home/screens/` (1264x764 JPEG). They do not update by themselves; recapture one if the publication redesigns its page. They show Shoot On's page design and logo, so confirm the outlet is happy for them to be used.
 - **Portfolio summaries** are the opening sentence of each article's own summary on the publication's site, not the full summary. The Spanish versions are draft translations.
-- **Newsletter form and social feed** are static mock-ups with nothing behind them. When either becomes real, add its origin to the Content-Security-Policy in `netlify.toml`.
+- **Newsletter form** is a static mock-up with nothing behind it.
+- **Social feed** reads Serena's latest posts from the backend, a separate repository (`mariomoosh01/serenashoots-api`), through the same-origin path `/api/feed`. Netlify proxies `/api/*` to `https://api.serenashoots.com` (`netlify.toml`), so the Content-Security-Policy needs no new origin. Still open:
+  - The backend is not deployed and has never run against Meta: the Meta app, the tokens, the droplet and the DNS record for `api.serenashoots.com` do not exist yet. Until they do, the section shows its six placeholder tiles.
+  - The Instagram and Facebook buttons used to link to the profiles; the owner asked for them to choose which platform's posts show (Instagram first). The filled style of the chosen button is new and has not been reviewed.
+  - Facebook tiles show `@serenajshoots`, taken from the Page URL. The owner has not confirmed it.
+  - The "Latest post" label and the "Preview layout" note were removed with the owner's approval.
+- **Original visual bug, not fixed:** at about 390px the handle under each feed tile is cut off at the right edge (`@SERENA_SHOOT`). The strip's CSS is the original's. The Facebook handle is one letter longer and is cut the same way.
 - **Language switcher placement** (top bar, right of the social icons) is new UI that the original design does not have.
 - **Copyright year** is computed from the current date; the prototype hard-codes 2026.
 - **Meta description** in `index.html` was written during the build and is English only.
@@ -50,5 +56,4 @@ Visual bugs in the prototype that the owner approved fixing. Each is marked with
 
 Kept as they are, per the "match the original exactly" rule:
 
-- The hero's "Hero photo goes here" label sits behind the heading text. It goes away when the real photo is added.
 - Unused styles from the prototype (`.tile*`, `.pubs*`, `.brand-name`) were not carried over.

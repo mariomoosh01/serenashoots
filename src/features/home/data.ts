@@ -16,7 +16,7 @@ export const CREDENTIALS = [
   { id: 'years', num: '8+' },
 ] as const
 
-/** Number of placeholder tiles in the social feed preview. */
+/** Number of tiles in the social feed grid. Posts fill them first; the rest stay placeholders. */
 export const FEED_TILE_COUNT = 6
 
 export const SPONSORS = ['Sightron Optics', 'Sierra Bullets', 'Krieger Barrels'] as const

@@ -10,6 +10,7 @@ It presents her competition record, published work, photography, journal, and se
 - [Vite](https://vite.dev) for development and builds
 - [React Router](https://reactrouter.com) for client-side routing
 - [i18next](https://www.i18next.com) with react-i18next for English and Spanish
+- [TanStack Query](https://tanstack.com/query) for data loaded from the backend
 - [Vitest](https://vitest.dev) and [React Testing Library](https://testing-library.com/react) for tests
 - [oxlint](https://oxc.rs/docs/guide/usage/linter) for linting
 - [Netlify](https://www.netlify.com) for hosting
@@ -73,6 +74,15 @@ src/
   test/setup.ts         Test environment setup
 docs/                   Project notes for contributors
 ```
+
+## Backend
+
+The social feed on the home page is the only part of the site that loads data. It comes from a separate service, [serenashoots-api](https://github.com/mariomoosh01/serenashoots-api), under the site's own origin at `/api`:
+
+- **Production:** Netlify proxies `/api/*` to `https://api.serenashoots.com` (see `netlify.toml`).
+- **Development:** Vite proxies `/api` to `http://localhost:8080`. If the backend runs on another port, start the site with `API_PROXY_TARGET=http://localhost:8085 npm run dev`.
+
+The site works without the backend: the feed tiles stay placeholders that link to Serena's profiles.
 
 ## Routes
 
