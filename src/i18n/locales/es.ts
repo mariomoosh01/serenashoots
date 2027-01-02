@@ -70,7 +70,6 @@ const es: Translation = {
       readArticles: 'Leer artículos',
       aboutSerena: 'Sobre Serena',
       workWithMe: 'Trabaja conmigo',
-      photoLabel: 'Aquí va la foto principal',
     },
     creds: {
       rifleman:
@@ -83,8 +82,8 @@ const es: Translation = {
       tag: 'Redes',
       title: 'Lo último en redes',
       sub: 'Publicaciones recientes desde el campo de tiro y el monte, directamente de Instagram y Facebook.',
-      tileLabel: 'Última publicación',
-      note: 'Diseño de muestra. En el sitio publicado, un complemento llenará estos recuadros automáticamente con tus publicaciones más recientes.',
+      instagramPostAlt: 'Publicación de Instagram',
+      facebookPostAlt: 'Publicación de Facebook',
     },
     about: {
       tag: 'Conóceme',

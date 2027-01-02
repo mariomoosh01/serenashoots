@@ -6,6 +6,13 @@ import { afterEach, vi } from 'vitest'
 vi.stubGlobal('scrollTo', vi.fn())
 Element.prototype.scrollIntoView = vi.fn()
 
+// Tests never reach the network. A component that loads data gets its client through context
+// (see SocialFeed.test.tsx); anything that still calls fetch sees a failed request.
+vi.stubGlobal(
+  'fetch',
+  vi.fn(() => Promise.reject(new Error('Network access is not available in tests'))),
+)
+
 afterEach(() => {
   cleanup()
 })

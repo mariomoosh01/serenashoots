@@ -6,7 +6,12 @@
 .feedTile .photo{position:absolute; inset:0;}
 .feedTile .feedMeta{position:absolute; left:0; right:0; bottom:0; padding:8px 10px; background:rgba(15,32,54,0.82); color:#F1EEE3; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:12.5px; letter-spacing:0.05em; text-transform:uppercase;}
 .feedTile:hover{border-color:var(--tan);}
-.feedNote{margin-top:18px; font-size:13px; color:var(--ink-soft);}
+/* Not in the original: the two buttons were links to the profiles. They now choose which platform's posts show. */
+.feedLinks button{background:none; cursor:pointer; line-height:inherit;}
+.feedLinks .active{background:var(--slate-deep); color:var(--canvas);}
+.feedLinks .active:hover{border-color:var(--slate-deep); color:var(--canvas);}
+/* Not in the original: a real post image fills the tile the placeholder occupied. */
+.feedTile .image{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
 @media (max-width:900px){
   .feedGrid{grid-template-columns:repeat(3,1fr);}
 }

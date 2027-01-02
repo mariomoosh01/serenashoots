@@ -1,31 +1,16 @@
-import PhotoSlot from '../../components/PhotoSlot'
 import { PERSON_NAME } from '../../data/site'
 import { useT } from '../../i18n/hooks'
 import LocaleLink from '../../i18n/LocaleLink'
 import { cx } from '../../lib/cx'
+import heroPhoto from './hero.jpg'
 import styles from './Hero.module.css'
-
-const CameraIcon = () => (
-  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4">
-    <rect x="3" y="6" width="18" height="13" rx="2" />
-    <circle cx="12" cy="12.5" r="3.5" />
-    <path d="M8 6l1.5-2h5L16 6" />
-  </svg>
-)
 
 export default function Hero() {
   const t = useT()
   return (
     <section className={styles.hero} id="top">
-      <PhotoSlot
-        className={styles.heroPhoto}
-        label={
-          <>
-            <CameraIcon />
-            {t('home.hero.photoLabel')}
-          </>
-        }
-      />
+      {/* Decorative background: the heading beside it carries the meaning. */}
+      <img className={styles.heroPhoto} src={heroPhoto} alt="" />
       <div className={styles.heroScrim} />
       <div className={styles.heroInner}>
         <div>

@@ -64,7 +64,6 @@ const en = {
       readArticles: 'Read Articles',
       aboutSerena: 'About Serena',
       workWithMe: 'Work With Me',
-      photoLabel: 'Hero photo goes here',
     },
     creds: {
       rifleman: 'Distinguished Rifleman’s Badge, the highest U.S. Government honor for marksmanship',
@@ -76,8 +75,8 @@ const en = {
       tag: 'Social',
       title: 'Latest from the Feed',
       sub: 'Fresh posts from the range and the field, pulled straight from Instagram and Facebook.',
-      tileLabel: 'Latest post',
-      note: 'Preview layout. On the live site, a feed plugin fills these tiles with your newest posts automatically.',
+      instagramPostAlt: 'Instagram post',
+      facebookPostAlt: 'Facebook post',
     },
     about: {
       tag: 'Get to know me',

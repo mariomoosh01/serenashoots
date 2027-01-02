@@ -9,6 +9,15 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# The backend (serenashoots-api) is served under the site's own origin, so the browser
+# never makes a cross-origin request and the Content-Security-Policy needs no extra origin.
+# This rule must stay above the single-page-app rule: the first match wins.
+[[redirects]]
+  from = "/api/*"
+  to = "https://api.serenashoots.com/api/:splat"
+  status = 200
+  force = true
+
 # Single-page app: every path that is not a real file is handled by React Router.
 [[redirects]]
   from = "/*"
